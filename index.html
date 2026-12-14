@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Short-form editor portfolio</title>
+<meta name="claude:search" content="A one-page portfolio for a short-form content creator and video editor who makes Reels and TikToks for service businesses and product brands. Visitors browse reel sets by industry that open in a new tab, open reels grouped by client account, see view and reach results, read how the work runs, and copy a contact email. The hero plays a reel in a phone frame, and a row of vertical videos plays in the page. Also called a showreel page, editor landing page or freelance video portfolio.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: one narrow reading column on the left, the 9:16 frame as the only tall object;
+   caption-yellow is spent on highlighted words and the main button, nothing else. */
+:root {
+  --bg: #ECEFF1;
+  --surface: #FFFFFF;
+  --ink: #0F1418;
+  --muted: #55626C;
+  --line: #CDD5DA;
+  --hl: #FFD43B;
+  --on-hl: #0F1418;
+  --rec: #E5383B;
+  --screen: #0B0E11;
+  --display: "Archivo", "Arial Narrow", "Helvetica Neue", Arial, sans-serif;
+  --body: "Archivo", "Helvetica Neue", Arial, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0E1215;
+    --surface: #161C21;
+    --ink: #F0F3F5;
+    --muted: #98A5AF;
+    --line: #29323A;
+    --screen: #000000;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0E1215;
+  --surface: #161C21;
+  --ink: #F0F3F5;
+  --muted: #98A5AF;
+  --line: #29323A;
+  --screen: #000000;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--body);
+  font-size: 17px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--hl); outline-offset: 3px; }
+.wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+
+.display {
+  font-family: var(--display);
+  font-stretch: 62%;
+  font-weight: 800;
+  text-transform: uppercase;
+  line-height: 0.95;
+  letter-spacing: 0.005em;
+  text-wrap: balance;
+  margin: 0;
+}
+.mark { background: var(--hl); color: var(--on-hl); padding: 0 0.12em; display: inline-block; transform: rotate(-1.5deg); }
+.label { font-family: var(--mono); font-size: 13px; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted); }
+
+/* setup strip, shown only while placeholders remain */
+.setup { background: var(--ink); color: var(--bg); font-size: 14px; padding: 10px 0; }
+.setup[hidden] { display: none; }
+
+/* nav */
+.nav { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 22px 0; flex-wrap: wrap; }
+.brand { font-family: var(--display); font-stretch: 62%; font-weight: 800; font-size: 26px; text-transform: uppercase; text-decoration: none; display: flex; align-items: center; gap: 10px; }
+.brand::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--rec); }
+.navlinks { display: flex; gap: 22px; align-items: center; flex-wrap: wrap; font-size: 15px; }
+.navlinks a { text-decoration: none; }
+.navlinks a:hover { text-decoration: underline; text-underline-offset: 4px; }
+
+.btn {
+  display: inline-block; border: 2px solid var(--ink); background: var(--hl); color: var(--on-hl);
+  font: 700 16px/1 var(--body); padding: 14px 20px; border-radius: 4px; text-decoration: none; cursor: pointer;
+  box-shadow: 4px 4px 0 var(--ink); transition: transform .12s ease, box-shadow .12s ease;
+}
+.btn:hover { transform: translate(2px, 2px); box-shadow: 2px 2px 0 var(--ink); }
+.btn.ghost { background: transparent; color: var(--ink); box-shadow: none; }
+.btn.ghost:hover { transform: none; background: var(--surface); }
+.btn.small { padding: 10px 14px; font-size: 14px; box-shadow: 3px 3px 0 var(--ink); }
+
+/* hero */
+.hero { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr); gap: 48px; align-items: center; padding: 36px 0 72px; }
+.hero h1 { font-size: clamp(52px, 9vw, 112px); }
+.hero p.lede { font-size: 20px; max-width: 34em; margin: 24px 0 28px; color: var(--muted); }
+.hero .actions { display: flex; gap: 14px; flex-wrap: wrap; align-items: center; }
+.facts { display: flex; gap: 28px; flex-wrap: wrap; margin: 36px 0 0; padding: 0; list-style: none; }
+.facts li { font-size: 15px; }
+.facts b { display: block; font-family: var(--display); font-stretch: 62%; font-weight: 800; font-size: 30px; line-height: 1; font-variant-numeric: tabular-nums; }
+
+.phone {
+  justify-self: center; width: min(290px, 72vw); aspect-ratio: 9 / 16; border-radius: 30px;
+  background: var(--screen); border: 2px solid var(--ink); box-shadow: 10px 10px 0 var(--hl);
+  position: relative; overflow: hidden; color: #fff;
+}
+.phone::before { content: ""; position: absolute; inset: 0; background:
+  radial-gradient(120% 60% at 50% 35%, #2A3640 0%, transparent 70%),
+  linear-gradient(180deg, transparent 55%, rgba(0,0,0,.75) 100%); }
+.phone .top { position: absolute; top: 16px; left: 18px; right: 18px; display: flex; justify-content: space-between; font-family: var(--mono); font-size: 11px; letter-spacing: .06em; color: rgba(255,255,255,.75); }
+.phone .top .rec::before { content: ""; display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--rec); margin-right: 6px; }
+.caption { position: absolute; left: 14px; right: 14px; top: 56%; transform: translateY(-50%); text-align: center; display: flex; flex-wrap: wrap; gap: 6px 10px; justify-content: center; }
+.caption span { font-family: var(--display); font-stretch: 62%; font-weight: 900; font-size: 44px; line-height: 1; text-transform: uppercase; text-shadow: 0 3px 0 rgba(0,0,0,.6); padding: 2px 6px; }
+.caption span.on { background: var(--hl); color: var(--on-hl); text-shadow: none; transform: rotate(-2deg) scale(1.06); }
+.phone .bar { position: absolute; left: 18px; right: 18px; bottom: 20px; height: 4px; background: rgba(255,255,255,.25); border-radius: 2px; overflow: hidden; }
+.phone .bar i { display: block; height: 100%; width: 0%; background: var(--hl); }
+
+/* hero video and playable reels */
+.phone video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.phone .top { z-index: 1; text-shadow: 0 1px 2px rgba(0,0,0,.8); }
+.snd { position: absolute; z-index: 1; left: 50%; bottom: 18px; transform: translateX(-50%); border: 2px solid #0F1418; background: var(--hl); color: var(--on-hl); font: 700 13px/1 var(--body); padding: 9px 14px; border-radius: 4px; cursor: pointer; white-space: nowrap; }
+.vids { display: flex; gap: 18px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 4px 4px 18px; min-width: 0; }
+.vcard { flex: 0 0 min(270px, 74vw); margin: 0; scroll-snap-align: start; display: flex; flex-direction: column; gap: 10px; }
+.vcard video { width: 100%; aspect-ratio: 9 / 16; background: var(--screen); border: 2px solid var(--ink); border-radius: 14px; object-fit: cover; display: block; }
+.vcard figcaption { display: flex; flex-direction: column; gap: 2px; }
+.vcard .acc { font-family: var(--mono); font-size: 12px; letter-spacing: .05em; text-transform: uppercase; color: var(--muted); }
+.vcard b { font-family: var(--display); font-stretch: 62%; font-weight: 800; font-size: 24px; line-height: 1; text-transform: uppercase; }
+.vcard.first video { box-shadow: 8px 8px 0 var(--hl); }
+
+/* dark opening band: same tokens, re-pointed */
+.band { --ink: #F0F3F5; --muted: #A9B4BD; --surface: #161C21; --line: #29323A; background: #0B0E11; color: var(--ink); }
+.band .btn { border-color: #F0F3F5; box-shadow: 4px 4px 0 #F0F3F5; }
+.band .btn:hover { box-shadow: 2px 2px 0 #F0F3F5; }
+.band .btn.small { box-shadow: 3px 3px 0 #F0F3F5; }
+.band .btn.ghost { box-shadow: none; }
+.band .phone { border-color: #F0F3F5; }
+
+/* moving strip of account names */
+.marq { background: var(--hl); color: var(--on-hl); overflow: hidden; border-block: 2px solid #0F1418; }
+.marq-in { display: flex; width: max-content; animation: slide 38s linear infinite; }
+.marq-in span { font-family: var(--display); font-stretch: 62%; font-weight: 800; font-size: 30px; text-transform: uppercase; padding: 10px 0; white-space: nowrap; }
+.marq-in span::after { content: "●"; font-size: 12px; vertical-align: middle; margin: 0 22px; color: var(--rec); }
+@keyframes slide { to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) { .marq-in { animation: none; } }
+
+/* accounts */
+.accts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; border-top: 2px solid var(--ink); border-left: 2px solid var(--ink); }
+.acct { position: relative; display: flex; flex-direction: column; justify-content: space-between; gap: 28px; min-height: 170px; padding: 16px 16px 18px; text-decoration: none; border-right: 2px solid var(--ink); border-bottom: 2px solid var(--ink); background: var(--surface); transition: background .12s ease, color .12s ease; }
+.acct:hover, .acct:focus-visible { background: var(--hl); color: var(--on-hl); }
+.acct .top { display: flex; justify-content: space-between; font-family: var(--mono); font-size: 12px; letter-spacing: .05em; text-transform: uppercase; color: var(--muted); }
+.acct:hover .top, .acct:focus-visible .top { color: var(--on-hl); }
+.acct h3 { margin: 0; font-family: var(--display); font-stretch: 62%; font-weight: 800; font-size: clamp(30px, 3.4vw, 42px); line-height: .95; text-transform: uppercase; overflow-wrap: anywhere; }
+.acct .go { font-size: 14px; font-weight: 700; }
+@media (max-width: 860px) { .accts { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (prefers-reduced-motion: reduce) { .acct { transition: none; } }
+
+/* sections */
+section { padding: 64px 0; border-top: 1px solid var(--line); }
+.head { display: flex; justify-content: space-between; align-items: end; gap: 20px; flex-wrap: wrap; margin-bottom: 28px; }
+.head h2 { font-size: clamp(36px, 5.5vw, 60px); }
+.head p { margin: 8px 0 0; color: var(--muted); max-width: 36em; }
+
+/* reels scroller */
+.reels { display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 4px 4px 18px; min-width: 0; }
+.reel {
+  flex: 0 0 210px; aspect-ratio: 9 / 16; scroll-snap-align: start; border-radius: 14px; position: relative; overflow: hidden;
+  background: var(--screen); color: #fff; border: 2px solid var(--ink); text-decoration: none;
+  display: flex; flex-direction: column; justify-content: flex-end; padding: 16px;
+  transition: transform .15s ease;
+}
+a.reel:hover { transform: translateY(-4px); }
+.reel::before { content: ""; position: absolute; inset: 0; background: radial-gradient(120% 55% at 50% 30%, #2A3640 0%, transparent 70%), linear-gradient(180deg, transparent 45%, rgba(0,0,0,.85) 100%); }
+.reel > * { position: relative; }
+.reel .n { position: absolute; top: 14px; left: 16px; font-family: var(--mono); font-size: 11px; letter-spacing: .06em; color: rgba(255,255,255,.7); }
+.reel .play { position: absolute; top: 38%; left: 50%; width: 52px; height: 52px; margin: -26px 0 0 -26px; border-radius: 50%; background: var(--hl); }
+.reel .play::after { content: ""; position: absolute; left: 21px; top: 15px; border: 11px solid transparent; border-left: 16px solid var(--on-hl); border-right: 0; }
+.reel h3 { font-family: var(--display); font-stretch: 62%; font-weight: 800; font-size: 24px; line-height: 1; text-transform: uppercase; margin: 0 0 8px; }
+.reel .tag { font-family: var(--mono); font-size: 11px; letter-spacing: .05em; text-transform: uppercase; color: var(--hl); }
+.reel .res { font-size: 13px; color: rgba(255,255,255,.8); margin-top: 6px; }
+.reel.empty { background: transparent; color: var(--muted); border-style: dashed; border-color: var(--line); justify-content: center; align-items: center; text-align: center; }
+.reel.empty::before { display: none; }
+.reel.empty .n { color: var(--muted); }
+.scrollbtns { display: flex; gap: 8px; }
+.scrollbtns button { width: 44px; height: 44px; border: 2px solid var(--ink); background: var(--surface); color: var(--ink); border-radius: 4px; font-size: 18px; cursor: pointer; }
+.scrollbtns button:hover { background: var(--hl); color: var(--on-hl); }
+
+.more { margin: 14px 0 0; color: var(--muted); font-size: 15px; }
+.more a { margin-right: 14px; text-underline-offset: 4px; }
+
+/* results */
+.stats { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; }
+.stats li { border-top: 3px solid var(--ink); padding-top: 14px; color: var(--muted); font-size: 15px; }
+.stats b { display: block; color: var(--ink); font-family: var(--display); font-stretch: 62%; font-weight: 800; font-size: clamp(44px, 6vw, 68px); line-height: .95; font-variant-numeric: tabular-nums; margin-bottom: 6px; }
+.clients { margin: 36px 0 0; font-size: 18px; line-height: 1.7; }
+@media (max-width: 860px) { .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* what you get */
+.cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; }
+.cols h3 { font-family: var(--display); font-stretch: 62%; font-weight: 800; font-size: 28px; text-transform: uppercase; line-height: 1; margin: 0 0 10px; }
+.cols p { margin: 0; color: var(--muted); }
+
+/* packages */
+.plans { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; align-items: stretch; }
+.plan { background: var(--surface); border: 2px solid var(--ink); border-radius: 6px; padding: 24px; display: flex; flex-direction: column; gap: 14px; }
+.plan.pick { box-shadow: 8px 8px 0 var(--hl); }
+.plan h3 { margin: 0; font-size: 17px; font-weight: 700; }
+.plan .price { font-family: var(--display); font-stretch: 62%; font-weight: 800; font-size: 56px; line-height: .9; font-variant-numeric: tabular-nums; }
+.plan .price small { font-family: var(--body); font-stretch: 100%; font-weight: 500; font-size: 15px; color: var(--muted); margin-left: 4px; }
+.plan ul { margin: 0; padding: 0 0 0 18px; color: var(--muted); font-size: 15px; display: grid; gap: 6px; flex: 1; }
+
+/* process */
+.steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; list-style: none; margin: 0; padding: 0; counter-reset: s; }
+.steps li { counter-increment: s; border-top: 3px solid var(--ink); padding-top: 14px; }
+.steps li::before { content: "0" counter(s); font-family: var(--mono); font-size: 13px; color: var(--muted); }
+.steps h3 { margin: 6px 0 6px; font-size: 18px; }
+.steps p { margin: 0; color: var(--muted); font-size: 15px; }
+
+/* contact */
+.contact { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr); gap: 40px; align-items: center; }
+.contact h2 { font-size: clamp(44px, 7vw, 88px); }
+.card { background: var(--surface); border: 2px solid var(--ink); border-radius: 6px; padding: 24px; display: grid; gap: 16px; }
+.row { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+.row .v { font-family: var(--mono); font-size: 15px; overflow-wrap: anywhere; }
+#copied { font-size: 14px; color: var(--muted); min-height: 1.4em; }
+footer { padding: 28px 0 48px; color: var(--muted); font-size: 14px; border-top: 1px solid var(--line); }
+
+@media (max-width: 860px) {
+  .hero, .contact { grid-template-columns: minmax(0, 1fr); }
+  .hero { padding-top: 12px; }
+  .cols, .plans { grid-template-columns: minmax(0, 1fr); }
+  .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 440px) {
+  .wrap { padding: 0 16px; }
+  .steps { grid-template-columns: minmax(0, 1fr); }
+  .navlinks a:not(.btn) { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .btn, .reel { transition: none; }
+}
+</style>
+</head>
+<body>
+
+<div class="setup" id="setup" hidden><div class="wrap">Template mode: the name, contact details and reel links on this page are placeholders. Replace them before sending the link to a client.</div></div>
+
+<div class="band"><div class="wrap">
+  <nav class="nav" aria-label="Main">
+    <a class="brand" href="#top" id="brand">Your Name</a>
+    <div class="navlinks">
+      <a href="#edits">Work</a>
+      <a href="#results">Results</a>
+      <a href="#process">Process</a>
+      <a class="btn small" href="#contact">Get a free test reel</a>
+    </div>
+  </nav>
+
+  <header class="hero" id="top">
+    <div>
+      <p class="label" id="role">Short-form shooter and editor</p>
+      <h1 class="display">Reels that get your business <span class="mark">watched</span></h1>
+      <p class="lede">I plan, shoot and edit Reels and TikToks for clinics, salons, spas, restaurants and product brands. Ideas, hooks, captions and the edit come from one person.</p>
+      <div class="actions">
+        <a class="btn" href="#contact">Get a free test reel</a>
+        <a class="btn ghost" href="#edits">Watch the reels</a>
+      </div>
+      <ul class="facts" id="facts"></ul>
+    </div>
+
+    <div class="phone">
+      <video id="heroVid" src="media/a2.mp4" poster="media/a2.jpg" muted loop playsinline autoplay preload="metadata" aria-label="Reel edited for Asnany Dental Clinic"></video>
+      <div class="top"><span class="rec">ASNANY DENTAL CLINIC</span><span>9:16</span></div>
+      <button type="button" class="snd" id="snd" aria-pressed="false">Sound on</button>
+    </div>
+  </header>
+</div></div>
+
+<div class="marq" aria-hidden="true"><div class="marq-in" id="marq"></div></div>
+
+<section id="edits" style="border-top:0">
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <h2 class="display">Latest edits</h2>
+        <p>Press play on any reel. Swipe or use the arrows for more.</p>
+      </div>
+      <div class="scrollbtns">
+        <button type="button" id="vprev" aria-label="Previous videos">&larr;</button>
+        <button type="button" id="vnext" aria-label="Next videos">&rarr;</button>
+      </div>
+    </div>
+    <div class="vids" id="vids" tabindex="0" aria-label="Playable reels"></div>
+  </div>
+</section>
+
+<section id="accounts">
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <h2 class="display">Work by account</h2>
+        <p>Reels I edited, grouped by the account they were made for. Each tile opens that account's videos.</p>
+      </div>
+    </div>
+    <div class="accts" id="accts"></div>
+  </div>
+</section>
+
+<section id="work">
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <h2 class="display">Showreel by industry</h2>
+        <p>Each card opens that set of reels in my showreel.</p>
+      </div>
+      <div class="scrollbtns">
+        <button type="button" id="prev" aria-label="Previous reels">&larr;</button>
+        <button type="button" id="next" aria-label="Next reels">&rarr;</button>
+      </div>
+    </div>
+    <div class="reels" id="reels" tabindex="0" aria-label="Reel samples"></div>
+    <p class="more">More samples: <span id="more"></span></p>
+  </div>
+</section>
+
+<section id="results">
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <h2 class="display">Results</h2>
+        <p>Figures from platform analytics for accounts I created content for.</p>
+      </div>
+    </div>
+    <ul class="stats" id="stats"></ul>
+    <p class="clients"><span class="label">Worked with</span><br><span id="clients"></span></p>
+  </div>
+</section>
+
+<section id="edit">
+  <div class="wrap">
+    <div class="head"><h2 class="display">What goes into every clip</h2></div>
+    <div class="cols">
+      <div>
+        <h3>A hook in the first 3 seconds</h3>
+        <p>I open on the strongest line in your footage, not the first one. The setup comes after the viewer has a reason to stay.</p>
+      </div>
+      <div>
+        <h3>Captions you can read on mute</h3>
+        <p>Word-by-word captions, timed to your voice, with the key word highlighted. Placed clear of the app buttons on every platform.</p>
+      </div>
+      <div>
+        <h3>Pacing, sound and b-roll</h3>
+        <p>Dead air removed, zooms and cutaways on the beat, clean audio, music and effects mixed under your voice.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="process">
+  <div class="wrap">
+    <div class="head"><h2 class="display">How it works</h2></div>
+    <ol class="steps">
+      <li><h3>Brief or footage</h3><p>Tell me about your business, or share footage you already have. In Cairo I can come and shoot on site.</p></li>
+      <li><h3>Ideas and first cuts</h3><p>I write the hooks, shoot or pick the moments, and send the first batch for review.</p></li>
+      <li><h3>Your notes</h3><p>Comment on any clip. One round of revisions is included on each.</p></li>
+      <li><h3>Ready to post</h3><p>Final files sized for Reels, TikTok and Shorts, with a suggested caption for each.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap contact">
+    <div>
+      <h2 class="display">Get your first reel <span class="mark">free</span></h2>
+      <p style="color:var(--muted);max-width:32em;margin:20px 0 0">Send me your page or a video you already have. I will make one reel for your brand so you can judge the work before paying anything.</p>
+    </div>
+    <div class="card">
+      <div>
+        <div class="label">Email</div>
+        <div class="row"><a class="v" id="mail" href="mailto:you@example.com">you@example.com</a><button class="btn small" type="button" id="copy">Copy email</button></div>
+        <div id="copied" role="status"></div>
+      </div>
+      <div>
+        <div class="label">WhatsApp and phone</div>
+        <div class="row"><a class="v" id="wa" href="#" target="_blank" rel="noopener"></a></div>
+      </div>
+      <div>
+        <div class="label">LinkedIn</div>
+        <div class="row"><a class="v" id="li" href="#" target="_blank" rel="noopener"></a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="wrap"><footer id="foot"></footer></div>
+
+<script>
+/* ===== Everything you need to change is in CONFIG ===== */
+var CONFIG = {
+  name: "Mohamed Yasser",            // shown top left and in the footer
+  role: "Content creator and reel editor · Cairo",
+  email: "mohamedyasser111811@gmail.com",
+  phone: "+20 114 106 5933",
+  whatsapp: "201141065933",          // digits only, with country code
+  linkedin: "https://www.linkedin.com/in/mohamed-yasser-97a268291/",
+  replyTime: "Within 24 hours",
+  facts: [                           // leave empty [] to hide. Use real numbers only.
+    { big: "1.1M", small: "views on my top video" },
+    { big: "2 yrs 8 mo", small: "content strategist at Jinni Services" }
+  ],
+  stats: [
+    { big: "1.15M", small: "TikTok video views in one 12-week period" },
+    { big: "8,993", small: "TikTok profile views in the same 12 weeks" },
+    { big: "114.2K", small: "Facebook views in a 28-day period" },
+    { big: "62.1K", small: "Instagram views in one reporting period" }
+  ],
+  clients: ["Jinni Services", "Octogrow Agency (clinics and salons)", "SPCIAL SPA / BE NEW (Gulf market)", "AZAZ (handmade products)"],
+  more: [
+    { label: "All accounts on Drive", link: "https://drive.google.com/drive/folders/1ToWCVn7Stnq_t0Xw5Z9AikqiT0-NQIVJ" },
+    { label: "Full showreel", link: "https://www.canva.com/design/DAGsqpgbsCY/s8kyPdBd1wJLnqkG2pGuBw/view" }
+  ],
+  videos: [                          // files live in the media folder next to this page
+    { file: "a1", account: "Asnany Dental Clinic", title: "Patient story" },
+    { file: "a2", account: "Asnany Dental Clinic", title: "Liquid glass hook" },
+    { file: "f1", account: "Florya", title: "Mood and food" },
+    { file: "f2", account: "Florya", title: "Weight loss Q&A" },
+    { file: "f4", account: "Florya", title: "Doctor's advice" },
+    { file: "f5", account: "Florya", title: "Kids and eating" }
+  ],
+  accounts: [                        // count: "" hides the number. tag is optional.
+    { name: "Jinni", tag: "Home services", count: "TikTok, tips and Sahel series", id: "1qvadnKrIPGsw6O6CEAxAkgWgMSEploGH" },
+    { name: "Asnany Clinic", tag: "Dental clinic", count: "3 reels", id: "16NCGC7oynDUdexPO3dj6SYGWRIcvBTMm" },
+    { name: "Dr Amal", tag: "Clinic", count: "Reels and photos", id: "1fcyKmbQvjjjhkWwvYN4c8kAEWuCQI0nn" },
+    { name: "Dr Kholud", tag: "Clinic", count: "Reels", id: "1k1EZCmjbqOmyFunXnortpaiFOiM6-UWU" },
+    { name: "Ego Men", tag: "", count: "6 reels", id: "1t3aPDLh2-4FFWHKe-zLM1Z02foGbQ4BV" },
+    { name: "MADO", tag: "", count: "5 reels", id: "1UWnuVO34CmicjJuG0hxJ0xiQsQHbdNq4" },
+    { name: "We Bright", tag: "", count: "5 reels", id: "1axWEEFJLsvdJmvpFb0eDN7elsY8Rt4j3" },
+    { name: "Elforat", tag: "", count: "4 reels", id: "13DB3H8BjmU-HQmsTfeUSEBUBmeE8LVbZ" },
+    { name: "Soul", tag: "", count: "4 reels", id: "1FS5CMWBD4fILJ__a9l6iAxeSgx-zKgle" },
+    { name: "Teco Barber", tag: "Barber", count: "3 reels and more", id: "1sejlCLMLcGZzk8Mwxs4OcWsLK1H4Sf1K" },
+    { name: "TECO", tag: "", count: "3 reels", id: "1CzJ7M7nD0hrPGNLgjnWRtAweCXuARbmT" },
+    { name: "Belda", tag: "", count: "3 reels", id: "1yB7dnNDWp5JT7_DZPg0SlE-AVtFpDf3a" },
+    { name: "Unify", tag: "", count: "2 reels", id: "17gl-kRNNS7uPLEnreTV9SHVDFe7Ze1ez" },
+    { name: "Blitz", tag: "", count: "1 reel", id: "1-orZRIMDNSLaAlId1QZduZh4va3Pxc9S" },
+    { name: "Mahmoud El Nowehy", tag: "", count: "1 reel", id: "1MIucRGO8kBO6tLtiq0xufGEoNONGQ783" },
+    { name: "Jinni archive", tag: "Home services", count: "Videos, TikTok, carousels", id: "1Kvv0wgg2oIATFinf1ivud2h_YI--o9nG" }
+  ],
+  reels: [                           // link: "" keeps the slot marked as empty
+    { title: "Fashion reels", niche: "Fashion", result: "", link: "https://www.canva.com/design/DAGsqpgbsCY/s8kyPdBd1wJLnqkG2pGuBw/view#3" },
+    { title: "Home cleaning reels", niche: "Services", result: "", link: "https://www.canva.com/design/DAGsqpgbsCY/s8kyPdBd1wJLnqkG2pGuBw/view#9" },
+    { title: "Restaurant reels", niche: "Food", result: "", link: "https://www.canva.com/design/DAGsqpgbsCY/s8kyPdBd1wJLnqkG2pGuBw/view#12" },
+    { title: "Product reels", niche: "Product", result: "", link: "https://www.canva.com/design/DAGsqpgbsCY/s8kyPdBd1wJLnqkG2pGuBw/view#14" },
+    { title: "Spa reels", niche: "Spa and wellness", result: "", link: "https://www.canva.com/design/DAGsqpgbsCY/s8kyPdBd1wJLnqkG2pGuBw/view#16" },
+    { title: "Voice-over reels", niche: "Voice-over", result: "", link: "https://www.canva.com/design/DAGsqpgbsCY/s8kyPdBd1wJLnqkG2pGuBw/view#17" }
+  ]
+};
+
+function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+function $(id) { return document.getElementById(id); }
+function pad(n) { return (n < 10 ? "0" : "") + n; }
+
+// identity
+var placeholder = CONFIG.name === "Your Name" || CONFIG.email === "you@example.com" || !CONFIG.reels.some(function (r) { return r.link; });
+$("setup").hidden = !placeholder;
+$("brand").textContent = CONFIG.name;
+$("role").textContent = CONFIG.role;
+$("mail").textContent = CONFIG.email;
+$("mail").href = "mailto:" + CONFIG.email;
+$("wa").textContent = CONFIG.phone;
+$("wa").href = "https://wa.me/" + CONFIG.whatsapp;
+$("li").textContent = CONFIG.linkedin.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "");
+$("li").href = CONFIG.linkedin;
+$("stats").innerHTML = CONFIG.stats.map(function (f) { return "<li><b>" + esc(f.big) + "</b>" + esc(f.small) + "</li>"; }).join("");
+$("clients").textContent = CONFIG.clients.join(" · ");
+$("more").innerHTML = CONFIG.more.map(function (m) { return '<a href="' + esc(m.link) + '" target="_blank" rel="noopener">' + esc(m.label) + "</a>"; }).join("");
+$("foot").textContent = CONFIG.name + " · " + CONFIG.role;
+$("facts").innerHTML = CONFIG.facts.map(function (f) { return "<li><b>" + esc(f.big) + "</b>" + esc(f.small) + "</li>"; }).join("");
+
+// reels
+$("reels").innerHTML = CONFIG.reels.map(function (r, i) {
+  var n = '<span class="n">REEL ' + pad(i + 1) + "</span>";
+  if (!r.link) return '<div class="reel empty">' + n + "<div>Empty slot<br>Add a reel link</div></div>";
+  return '<a class="reel" href="' + esc(r.link) + '" target="_blank" rel="noopener">' + n + '<span class="play" aria-hidden="true"></span>' +
+    (r.niche ? '<span class="tag">' + esc(r.niche) + "</span>" : "") +
+    "<h3>" + esc(r.title || "Watch clip") + "</h3>" +
+    (r.result ? '<div class="res">' + esc(r.result) + "</div>" : "") + "</a>";
+}).join("");
+
+var scroller = $("reels");
+function move(dir) { scroller.scrollBy({ left: dir * 452, behavior: "smooth" }); }
+$("prev").addEventListener("click", function () { move(-1); });
+$("next").addEventListener("click", function () { move(1); });
+scroller.addEventListener("keydown", function (e) {
+  if (e.key === "ArrowRight") { e.preventDefault(); move(1); }
+  if (e.key === "ArrowLeft") { e.preventDefault(); move(-1); }
+});
+
+// accounts
+$("accts").innerHTML = CONFIG.accounts.map(function (a, i) {
+  return '<a class="acct" href="https://drive.google.com/drive/folders/' + esc(a.id) + '" target="_blank" rel="noopener">' +
+    '<span class="top"><span>' + pad(i + 1) + "</span><span>" + esc(a.tag) + "</span></span>" +
+    "<h3>" + esc(a.name) + "</h3>" +
+    '<span class="go">' + esc(a.count) + " &rarr;</span></a>";
+}).join("");
+var names = CONFIG.accounts.filter(function (a) { return !/archive/i.test(a.name); }).map(function (a) { return "<span>" + esc(a.name) + "</span>"; }).join("");
+names = "<span>Florya</span>" + names;
+$("marq").innerHTML = names + names;
+
+// playable reels
+$("vids").innerHTML = CONFIG.videos.map(function (v, i) {
+  return '<figure class="vcard' + (i === 0 ? " first" : "") + '"><video controls playsinline preload="none" poster="media/' + esc(v.file) + '.jpg" src="media/' + esc(v.file) + '.mp4" aria-label="' + esc(v.account + ": " + v.title) + '"></video>' +
+    '<figcaption><span class="acc">' + esc(v.account) + "</span><b>" + esc(v.title) + "</b></figcaption></figure>";
+}).join("");
+var vids = $("vids");
+function vmove(dir) { vids.scrollBy({ left: dir * 576, behavior: "smooth" }); }
+$("vprev").addEventListener("click", function () { vmove(-1); });
+$("vnext").addEventListener("click", function () { vmove(1); });
+vids.addEventListener("keydown", function (e) {
+  if (e.target !== vids) return;
+  if (e.key === "ArrowRight") { e.preventDefault(); vmove(1); }
+  if (e.key === "ArrowLeft") { e.preventDefault(); vmove(-1); }
+});
+
+// hero video: silent loop until the viewer asks for sound; only one video plays at a time
+var hero = $("heroVid"), snd = $("snd");
+if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  hero.removeAttribute("autoplay"); hero.pause(); hero.controls = true; snd.hidden = true;
+}
+snd.addEventListener("click", function () {
+  hero.muted = !hero.muted;
+  snd.textContent = hero.muted ? "Sound on" : "Sound off";
+  snd.setAttribute("aria-pressed", String(!hero.muted));
+  if (!hero.muted) { var p = hero.play(); if (p && p.catch) p.catch(function () {}); }
+});
+document.addEventListener("play", function (e) {
+  var all = document.querySelectorAll("video");
+  for (var i = 0; i < all.length; i++) {
+    if (all[i] === e.target) continue;
+    if (all[i] === hero && e.target !== hero) { hero.muted = true; snd.textContent = "Sound on"; snd.setAttribute("aria-pressed", "false"); continue; }
+    if (all[i] !== hero) all[i].pause();
+  }
+}, true);
+
+// copy email
+$("copy").addEventListener("click", function () {
+  var out = $("copied");
+  try {
+    navigator.clipboard.writeText(CONFIG.email).then(
+      function () { out.textContent = "Email copied."; },
+      function () { out.textContent = "Copy was blocked. Select the address and copy it."; }
+    );
+  } catch (e) { out.textContent = "Copy was blocked. Select the address and copy it."; }
+});
+
+</script>
+</body>
+</html>
