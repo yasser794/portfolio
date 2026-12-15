@@ -4,430 +4,301 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mohamed Yasser · Reels portfolio</title>
-<meta name="claude:search" content="A one-page portfolio for a short-form content creator and video editor who makes Reels and TikToks for service businesses and product brands. Visitors browse reel sets by industry that open in a new tab, open reels grouped by client account, see view and reach results, read how the work runs, and copy a contact email. The hero plays a reel in a phone frame, and a row of vertical videos plays in the page. Also called a showreel page, editor landing page or freelance video portfolio.">
+<meta name="description" content="Mohamed Yasser, content creator and reel editor in Cairo. Reels and TikToks for clinics, salons, restaurants and product brands.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&family=Inter+Tight:wght@400;500;600;700;800&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
-/* Layout idea: one narrow reading column on the left, the 9:16 frame as the only tall object;
-   caption-yellow is spent on highlighted words and the main button, nothing else. */
+/* Layout idea: a full-bleed black and white portrait with the name set huge across it,
+   small mono labels everywhere else, and one dark rounded panel for the statement. */
 :root {
-  --bg: #ECEFF1;
-  --surface: #FFFFFF;
-  --ink: #0F1418;
-  --muted: #55626C;
-  --line: #CDD5DA;
-  --hl: #FFD43B;
-  --on-hl: #0F1418;
-  --rec: #E5383B;
-  --screen: #0B0E11;
-  --display: "Archivo", "Arial Narrow", "Helvetica Neue", Arial, sans-serif;
-  --body: "Archivo", "Helvetica Neue", Arial, sans-serif;
-  --mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
-  color-scheme: light;
+  --paper: #F5F4F0;
+  --card: #FFFFFF;
+  --ink: #111111;
+  --muted: #6B6A66;
+  --line: #DAD8D1;
+  --night: #0E0E0E;
+  --sans: "Inter Tight", "Helvetica Neue", Arial, sans-serif;
+  --serif: "Instrument Serif", Georgia, serif;
+  --mono: "Roboto Mono", ui-monospace, Menlo, Consolas, monospace;
 }
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --bg: #0E1215;
-    --surface: #161C21;
-    --ink: #F0F3F5;
-    --muted: #98A5AF;
-    --line: #29323A;
-    --screen: #000000;
-    color-scheme: dark;
-  }
-}
-:root[data-theme="dark"] {
-  --bg: #0E1215;
-  --surface: #161C21;
-  --ink: #F0F3F5;
-  --muted: #98A5AF;
-  --line: #29323A;
-  --screen: #000000;
-  color-scheme: dark;
-}
-
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
-body {
-  margin: 0;
-  background: var(--bg);
-  color: var(--ink);
-  font-family: var(--body);
-  font-size: 17px;
-  line-height: 1.55;
-  -webkit-font-smoothing: antialiased;
-}
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--sans); font-size: 17px; line-height: 1.5; -webkit-font-smoothing: antialiased; }
 a { color: inherit; }
-:focus-visible { outline: 3px solid var(--hl); outline-offset: 3px; }
-.wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+.wrap { padding: 0 clamp(18px, 3vw, 44px); }
+.mono { font-family: var(--mono); font-size: 11px; letter-spacing: .14em; text-transform: uppercase; }
+.muted { color: var(--muted); }
 
-.display {
-  font-family: var(--display);
-  font-stretch: 62%;
-  font-weight: 800;
-  text-transform: uppercase;
-  line-height: 0.95;
-  letter-spacing: 0.005em;
-  text-wrap: balance;
-  margin: 0;
-}
-.mark { background: var(--hl); color: var(--on-hl); padding: 0 0.12em; display: inline-block; transform: rotate(-1.5deg); }
-.label { font-family: var(--mono); font-size: 13px; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted); }
+/* fixed top bar */
+.bar { position: fixed; inset: 0 0 auto 0; z-index: 40; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; padding: 16px clamp(18px, 3vw, 44px); pointer-events: none; mix-blend-mode: normal; }
+.bar > * { pointer-events: auto; }
+.logo { font-weight: 800; font-size: 24px; letter-spacing: -.06em; text-decoration: none; color: #fff; mix-blend-mode: difference; justify-self: start; }
+.pills { display: flex; gap: 8px; }
+.pill { display: inline-flex; align-items: center; gap: 12px; height: 44px; padding: 0 18px; border-radius: 999px; border: 0; background: rgba(28,28,28,.86); color: #fff; font-family: var(--mono); font-size: 11px; letter-spacing: .2em; text-transform: uppercase; text-decoration: none; cursor: pointer; backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+.pill .dot { width: 6px; height: 6px; border-radius: 50%; background: #fff; }
+.pill .go { display: grid; place-items: center; width: 30px; height: 30px; margin-right: -10px; border-radius: 50%; background: #fff; color: #111; font-family: var(--sans); font-size: 15px; letter-spacing: 0; transition: transform .2s ease; }
+.pill:hover .go { transform: translateX(3px); }
+.where { justify-self: end; color: #fff; mix-blend-mode: difference; }
 
-/* setup strip, shown only while placeholders remain */
-.setup { background: var(--ink); color: var(--bg); font-size: 14px; padding: 10px 0; }
-.setup[hidden] { display: none; }
-
-/* nav */
-.nav { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 22px 0; flex-wrap: wrap; }
-.brand { font-family: var(--display); font-stretch: 62%; font-weight: 800; font-size: 26px; text-transform: uppercase; text-decoration: none; display: flex; align-items: center; gap: 10px; }
-.brand::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--rec); }
-.navlinks { display: flex; gap: 22px; align-items: center; flex-wrap: wrap; font-size: 15px; }
-.navlinks a { text-decoration: none; }
-.navlinks a:hover { text-decoration: underline; text-underline-offset: 4px; }
-
-.btn {
-  display: inline-block; border: 2px solid var(--ink); background: var(--hl); color: var(--on-hl);
-  font: 700 16px/1 var(--body); padding: 14px 20px; border-radius: 4px; text-decoration: none; cursor: pointer;
-  box-shadow: 4px 4px 0 var(--ink); transition: transform .12s ease, box-shadow .12s ease;
-}
-.btn:hover { transform: translate(2px, 2px); box-shadow: 2px 2px 0 var(--ink); }
-.btn.ghost { background: transparent; color: var(--ink); box-shadow: none; }
-.btn.ghost:hover { transform: none; background: var(--surface); }
-.btn.small { padding: 10px 14px; font-size: 14px; box-shadow: 3px 3px 0 var(--ink); }
+/* menu overlay */
+.menu { position: fixed; inset: 0; z-index: 50; background: var(--night); color: #fff; display: flex; flex-direction: column; justify-content: center; padding: 0 clamp(18px, 3vw, 44px); }
+.menu[hidden] { display: none; }
+.menu a { display: block; font-weight: 800; font-size: clamp(44px, 9vw, 120px); line-height: 1; letter-spacing: -.055em; text-decoration: none; padding: 6px 0; text-transform: lowercase; }
+.menu a:hover { font-family: var(--serif); font-style: italic; font-weight: 400; letter-spacing: -.02em; }
+.menu .x { position: absolute; top: 16px; left: 50%; transform: translateX(-50%); }
 
 /* hero */
-.hero { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr); gap: 48px; align-items: center; padding: 36px 0 72px; }
-.hero h1 { font-size: clamp(52px, 9vw, 112px); }
-.hero p.lede { font-size: 20px; max-width: 34em; margin: 24px 0 28px; color: var(--muted); }
-.hero .actions { display: flex; gap: 14px; flex-wrap: wrap; align-items: center; }
-.facts { display: flex; gap: 28px; flex-wrap: wrap; margin: 36px 0 0; padding: 0; list-style: none; }
-.facts li { font-size: 15px; }
-.facts b { display: block; font-family: var(--display); font-stretch: 62%; font-weight: 800; font-size: 30px; line-height: 1; font-variant-numeric: tabular-nums; }
+.hero { position: relative; height: 100svh; min-height: 560px; overflow: hidden; background: #1a1a1a; color: #fff; }
+.hero img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 78%; filter: grayscale(1) contrast(1.08) brightness(.82); }
+.hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,.28) 0%, rgba(0,0,0,0) 30%, rgba(0,0,0,0) 55%, rgba(0,0,0,.5) 100%); }
+.hero h1 { position: absolute; z-index: 1; left: 0; right: 0; bottom: 13svh; margin: 0; text-align: center; font-weight: 800; font-size: 13.1vw; line-height: .9; letter-spacing: -.075em; white-space: nowrap; text-transform: lowercase; }
+.hero .corner { position: absolute; z-index: 1; bottom: 22px; text-decoration: none; }
+.hero .corner.l { left: clamp(18px, 3vw, 44px); }
+.hero .corner.r { right: clamp(18px, 3vw, 44px); }
+.hero .role { position: absolute; z-index: 1; left: 0; right: 0; bottom: calc(13svh - 34px); text-align: center; }
 
-.phone {
-  justify-self: center; width: min(290px, 72vw); aspect-ratio: 9 / 16; border-radius: 30px;
-  background: var(--screen); border: 2px solid var(--ink); box-shadow: 10px 10px 0 var(--hl);
-  position: relative; overflow: hidden; color: #fff;
-}
-.phone::before { content: ""; position: absolute; inset: 0; background:
-  radial-gradient(120% 60% at 50% 35%, #2A3640 0%, transparent 70%),
-  linear-gradient(180deg, transparent 55%, rgba(0,0,0,.75) 100%); }
-.phone .top { position: absolute; top: 16px; left: 18px; right: 18px; display: flex; justify-content: space-between; font-family: var(--mono); font-size: 11px; letter-spacing: .06em; color: rgba(255,255,255,.75); }
-.phone .top .rec::before { content: ""; display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--rec); margin-right: 6px; }
-.caption { position: absolute; left: 14px; right: 14px; top: 56%; transform: translateY(-50%); text-align: center; display: flex; flex-wrap: wrap; gap: 6px 10px; justify-content: center; }
-.caption span { font-family: var(--display); font-stretch: 62%; font-weight: 900; font-size: 44px; line-height: 1; text-transform: uppercase; text-shadow: 0 3px 0 rgba(0,0,0,.6); padding: 2px 6px; }
-.caption span.on { background: var(--hl); color: var(--on-hl); text-shadow: none; transform: rotate(-2deg) scale(1.06); }
-.phone .bar { position: absolute; left: 18px; right: 18px; bottom: 20px; height: 4px; background: rgba(255,255,255,.25); border-radius: 2px; overflow: hidden; }
-.phone .bar i { display: block; height: 100%; width: 0%; background: var(--hl); }
-
-/* hero video and playable reels */
-.phone video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.phone .top { z-index: 1; text-shadow: 0 1px 2px rgba(0,0,0,.8); }
-.snd { position: absolute; z-index: 1; left: 50%; bottom: 18px; transform: translateX(-50%); border: 2px solid #0F1418; background: var(--hl); color: var(--on-hl); font: 700 13px/1 var(--body); padding: 9px 14px; border-radius: 4px; cursor: pointer; white-space: nowrap; }
-.vids { display: flex; gap: 18px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 4px 4px 18px; min-width: 0; }
-.vcard { flex: 0 0 min(270px, 74vw); margin: 0; scroll-snap-align: start; display: flex; flex-direction: column; gap: 10px; }
-.vcard video { width: 100%; aspect-ratio: 9 / 16; background: var(--screen); border: 2px solid var(--ink); border-radius: 14px; object-fit: cover; display: block; }
-.vcard figcaption { display: flex; flex-direction: column; gap: 2px; }
-.vcard .acc { font-family: var(--mono); font-size: 12px; letter-spacing: .05em; text-transform: uppercase; color: var(--muted); }
-.vcard b { font-family: var(--display); font-stretch: 62%; font-weight: 800; font-size: 24px; line-height: 1; text-transform: uppercase; }
-.vcard.first video { box-shadow: 8px 8px 0 var(--hl); }
-
-/* hero portrait with the reel overlapping its corner */
-.herovis { position: relative; justify-self: center; width: min(380px, 78vw); margin: 0 0 34px 34px; }
-.herovis .me { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 18px; border: 2px solid #F0F3F5; box-shadow: 12px 12px 0 var(--hl); }
-.herovis .metag { position: absolute; top: 14px; right: 14px; background: #0B0E11; color: #F0F3F5; font-family: var(--mono); font-size: 11px; letter-spacing: .05em; text-transform: uppercase; padding: 6px 9px; border-radius: 3px; }
-.herovis .phone { position: absolute; left: -34px; bottom: -34px; width: 44%; border-radius: 18px; box-shadow: 0 10px 30px rgba(0,0,0,.55); }
-.herovis .phone .top { top: 10px; left: 10px; right: 10px; font-size: 9px; }
-.herovis .snd { bottom: 10px; font-size: 11px; padding: 7px 10px; }
-@media (max-width: 860px) { .herovis { order: -1; width: min(300px, 64vw); margin-top: 8px; } .hero { gap: 28px; } }
-
-/* dark opening band: same tokens, re-pointed */
-.band { --ink: #F0F3F5; --muted: #A9B4BD; --surface: #161C21; --line: #29323A; background: #0B0E11; color: var(--ink); }
-.band .btn { border-color: #F0F3F5; box-shadow: 4px 4px 0 #F0F3F5; }
-.band .btn:hover { box-shadow: 2px 2px 0 #F0F3F5; }
-.band .btn.small { box-shadow: 3px 3px 0 #F0F3F5; }
-.band .btn.ghost { box-shadow: none; }
-.band .phone { border-color: #F0F3F5; }
-
-/* moving strip of account names */
-.marq { background: var(--hl); color: var(--on-hl); overflow: hidden; border-block: 2px solid #0F1418; }
-.marq-in { display: flex; width: max-content; animation: slide 38s linear infinite; }
-.marq-in span { font-family: var(--display); font-stretch: 62%; font-weight: 800; font-size: 30px; text-transform: uppercase; padding: 10px 0; white-space: nowrap; }
-.marq-in span::after { content: "●"; font-size: 12px; vertical-align: middle; margin: 0 22px; color: var(--rec); }
-@keyframes slide { to { transform: translateX(-50%); } }
-@media (prefers-reduced-motion: reduce) { .marq-in { animation: none; } }
-
-/* accounts */
-.accts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; border-top: 2px solid var(--ink); border-left: 2px solid var(--ink); }
-.acct { position: relative; display: flex; flex-direction: column; justify-content: space-between; gap: 28px; min-height: 170px; padding: 16px 16px 18px; text-decoration: none; border-right: 2px solid var(--ink); border-bottom: 2px solid var(--ink); background: var(--surface); transition: background .12s ease, color .12s ease; }
-.acct:hover, .acct:focus-visible { background: var(--hl); color: var(--on-hl); }
-.acct .top { display: flex; justify-content: space-between; font-family: var(--mono); font-size: 12px; letter-spacing: .05em; text-transform: uppercase; color: var(--muted); }
-.acct:hover .top, .acct:focus-visible .top { color: var(--on-hl); }
-.acct h3 { margin: 0; font-family: var(--display); font-stretch: 62%; font-weight: 800; font-size: clamp(30px, 3.4vw, 42px); line-height: .95; text-transform: uppercase; overflow-wrap: anywhere; }
-.acct .go { font-size: 14px; font-weight: 700; }
-@media (max-width: 860px) { .accts { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (prefers-reduced-motion: reduce) { .acct { transition: none; } }
+/* statement panel */
+.say { position: relative; margin: 0; min-height: 100svh; display: grid; place-items: center; background: var(--night); color: #fff; overflow: hidden; border-radius: 0 0 28px 28px; }
+.say video { position: absolute; inset: -40px; width: calc(100% + 80px); height: calc(100% + 80px); object-fit: cover; filter: blur(28px) brightness(.42) saturate(.9); }
+.say p { position: relative; margin: 0; padding: 120px 24px; max-width: 15em; text-align: center; font-weight: 700; font-size: clamp(34px, 6.4vw, 84px); line-height: 1.12; letter-spacing: -.045em; text-transform: lowercase; text-wrap: balance; }
+.say em { font-family: var(--serif); font-weight: 400; font-style: italic; letter-spacing: -.02em; }
+.say .tag { position: absolute; left: clamp(18px, 3vw, 44px); bottom: 22px; color: rgba(255,255,255,.6); }
+.say .snd { position: absolute; right: clamp(18px, 3vw, 44px); bottom: 12px; }
 
 /* sections */
-section { padding: 64px 0; border-top: 1px solid var(--line); }
-.head { display: flex; justify-content: space-between; align-items: end; gap: 20px; flex-wrap: wrap; margin-bottom: 28px; }
-.head h2 { font-size: clamp(36px, 5.5vw, 60px); }
-.head p { margin: 8px 0 0; color: var(--muted); max-width: 36em; }
+section.blk { padding: clamp(64px, 9vw, 130px) 0 0; }
+.head { display: flex; justify-content: space-between; align-items: end; gap: 20px; flex-wrap: wrap; margin-bottom: clamp(24px, 3vw, 44px); }
+.head h2 { margin: 10px 0 0; font-weight: 800; font-size: clamp(44px, 8.6vw, 132px); line-height: .88; letter-spacing: -.065em; text-transform: lowercase; }
+.head h2 em { font-family: var(--serif); font-weight: 400; font-style: italic; letter-spacing: -.03em; }
+.head p { margin: 0; max-width: 26em; color: var(--muted); }
+.arrows { display: flex; gap: 8px; }
+.arrows button { width: 46px; height: 46px; border-radius: 50%; border: 1px solid var(--ink); background: transparent; color: var(--ink); font-size: 17px; cursor: pointer; }
+.arrows button:hover { background: var(--ink); color: var(--paper); }
 
-/* reels scroller */
-.reels { display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 4px 4px 18px; min-width: 0; }
-.reel {
-  flex: 0 0 210px; aspect-ratio: 9 / 16; scroll-snap-align: start; border-radius: 14px; position: relative; overflow: hidden;
-  background: var(--screen); color: #fff; border: 2px solid var(--ink); text-decoration: none;
-  display: flex; flex-direction: column; justify-content: flex-end; padding: 16px;
-  transition: transform .15s ease;
-}
-a.reel:hover { transform: translateY(-4px); }
-.reel::before { content: ""; position: absolute; inset: 0; background: radial-gradient(120% 55% at 50% 30%, #2A3640 0%, transparent 70%), linear-gradient(180deg, transparent 45%, rgba(0,0,0,.85) 100%); }
-.reel > * { position: relative; }
-.reel .n { position: absolute; top: 14px; left: 16px; font-family: var(--mono); font-size: 11px; letter-spacing: .06em; color: rgba(255,255,255,.7); }
-.reel .play { position: absolute; top: 38%; left: 50%; width: 52px; height: 52px; margin: -26px 0 0 -26px; border-radius: 50%; background: var(--hl); }
-.reel .play::after { content: ""; position: absolute; left: 21px; top: 15px; border: 11px solid transparent; border-left: 16px solid var(--on-hl); border-right: 0; }
-.reel h3 { font-family: var(--display); font-stretch: 62%; font-weight: 800; font-size: 24px; line-height: 1; text-transform: uppercase; margin: 0 0 8px; }
-.reel .tag { font-family: var(--mono); font-size: 11px; letter-spacing: .05em; text-transform: uppercase; color: var(--hl); }
-.reel .res { font-size: 13px; color: rgba(255,255,255,.8); margin-top: 6px; }
-.reel.empty { background: transparent; color: var(--muted); border-style: dashed; border-color: var(--line); justify-content: center; align-items: center; text-align: center; }
-.reel.empty::before { display: none; }
-.reel.empty .n { color: var(--muted); }
-.scrollbtns { display: flex; gap: 8px; }
-.scrollbtns button { width: 44px; height: 44px; border: 2px solid var(--ink); background: var(--surface); color: var(--ink); border-radius: 4px; font-size: 18px; cursor: pointer; }
-.scrollbtns button:hover { background: var(--hl); color: var(--on-hl); }
+/* playable reels */
+.vids { display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 0 clamp(18px, 3vw, 44px) 16px; scrollbar-width: thin; }
+.vcard { flex: 0 0 min(300px, 76vw); margin: 0; scroll-snap-align: start; }
+.vcard video { display: block; width: 100%; aspect-ratio: 9 / 16; object-fit: cover; background: var(--night); border-radius: 18px; }
+.vcard figcaption { display: flex; justify-content: space-between; gap: 12px; padding: 12px 2px 0; }
+.vcard b { font-weight: 600; font-size: 17px; letter-spacing: -.02em; }
 
-.more { margin: 14px 0 0; color: var(--muted); font-size: 15px; }
-.more a { margin-right: 14px; text-underline-offset: 4px; }
+/* accounts list */
+.accts { border-top: 1px solid var(--ink); }
+.acct { display: grid; grid-template-columns: 56px minmax(0, 1.4fr) minmax(0, 1fr) minmax(0, 1fr) 40px; align-items: center; gap: 12px; padding: 14px clamp(18px, 3vw, 44px); border-bottom: 1px solid var(--line); text-decoration: none; transition: background .15s ease, color .15s ease; }
+.acct h3 { margin: 0; font-weight: 700; font-size: clamp(26px, 3.6vw, 52px); line-height: 1; letter-spacing: -.05em; text-transform: lowercase; }
+.acct .arr { justify-self: end; font-size: 20px; transition: transform .2s ease; }
+.acct:hover, .acct:focus-visible { background: var(--ink); color: var(--paper); }
+.acct:hover .muted, .acct:focus-visible .muted { color: rgba(245,244,240,.65); }
+.acct:hover .arr { transform: translateX(6px); }
+.acct:hover h3 { font-family: var(--serif); font-style: italic; font-weight: 400; letter-spacing: -.02em; }
+
+/* industries */
+.chips { display: flex; flex-wrap: wrap; gap: 10px; }
+.chip { display: inline-flex; align-items: center; gap: 10px; padding: 12px 20px; border: 1px solid var(--ink); border-radius: 999px; text-decoration: none; font-weight: 600; letter-spacing: -.02em; font-size: clamp(18px, 2.2vw, 28px); }
+.chip:hover { background: var(--ink); color: var(--paper); }
+.more { margin: 22px 0 0; }
+.more a { margin-right: 18px; text-underline-offset: 4px; }
 
 /* results */
-.stats { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; }
-.stats li { border-top: 3px solid var(--ink); padding-top: 14px; color: var(--muted); font-size: 15px; }
-.stats b { display: block; color: var(--ink); font-family: var(--display); font-stretch: 62%; font-weight: 800; font-size: clamp(44px, 6vw, 68px); line-height: .95; font-variant-numeric: tabular-nums; margin-bottom: 6px; }
-.clients { margin: 36px 0 0; font-size: 18px; line-height: 1.7; }
-@media (max-width: 860px) { .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.stats { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 22px; }
+.stats li { border-top: 1px solid var(--ink); padding-top: 14px; }
+.stats b { display: block; font-weight: 800; font-size: clamp(40px, 6vw, 92px); line-height: .95; letter-spacing: -.06em; font-variant-numeric: tabular-nums; margin-bottom: 10px; }
+.clients { margin: 44px 0 0; font-weight: 600; font-size: clamp(20px, 2.6vw, 34px); letter-spacing: -.03em; line-height: 1.25; max-width: 30em; }
 
-/* what you get */
-.cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; }
-.cols h3 { font-family: var(--display); font-stretch: 62%; font-weight: 800; font-size: 28px; text-transform: uppercase; line-height: 1; margin: 0 0 10px; }
-.cols p { margin: 0; color: var(--muted); }
-
-/* packages */
-.plans { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; align-items: stretch; }
-.plan { background: var(--surface); border: 2px solid var(--ink); border-radius: 6px; padding: 24px; display: flex; flex-direction: column; gap: 14px; }
-.plan.pick { box-shadow: 8px 8px 0 var(--hl); }
-.plan h3 { margin: 0; font-size: 17px; font-weight: 700; }
-.plan .price { font-family: var(--display); font-stretch: 62%; font-weight: 800; font-size: 56px; line-height: .9; font-variant-numeric: tabular-nums; }
-.plan .price small { font-family: var(--body); font-stretch: 100%; font-weight: 500; font-size: 15px; color: var(--muted); margin-left: 4px; }
-.plan ul { margin: 0; padding: 0 0 0 18px; color: var(--muted); font-size: 15px; display: grid; gap: 6px; flex: 1; }
-
-/* process */
-.steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; list-style: none; margin: 0; padding: 0; counter-reset: s; }
-.steps li { counter-increment: s; border-top: 3px solid var(--ink); padding-top: 14px; }
-.steps li::before { content: "0" counter(s); font-family: var(--mono); font-size: 13px; color: var(--muted); }
-.steps h3 { margin: 6px 0 6px; font-size: 18px; }
+/* method */
+.steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 22px; counter-reset: s; }
+.steps li { counter-increment: s; border-top: 1px solid var(--ink); padding-top: 14px; }
+.steps li::before { content: "(0" counter(s) ")"; font-family: var(--mono); font-size: 11px; letter-spacing: .14em; color: var(--muted); }
+.steps h3 { margin: 10px 0 6px; font-weight: 700; font-size: 22px; letter-spacing: -.03em; }
 .steps p { margin: 0; color: var(--muted); font-size: 15px; }
 
 /* contact */
-.contact { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr); gap: 40px; align-items: center; }
-.contact h2 { font-size: clamp(44px, 7vw, 88px); }
-.card { background: var(--surface); border: 2px solid var(--ink); border-radius: 6px; padding: 24px; display: grid; gap: 16px; }
-.row { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
-.row .v { font-family: var(--mono); font-size: 15px; overflow-wrap: anywhere; }
-#copied { font-size: 14px; color: var(--muted); min-height: 1.4em; }
-footer { padding: 28px 0 48px; color: var(--muted); font-size: 14px; border-top: 1px solid var(--line); }
+.talk h2 { margin: 0; font-weight: 800; font-size: 17.6vw; line-height: .84; letter-spacing: -.075em; text-transform: uppercase; white-space: nowrap; }
+.talk .lead { margin: 26px 0 0; font-weight: 600; font-size: clamp(22px, 3vw, 38px); line-height: 1.15; letter-spacing: -.035em; max-width: 20em; }
+.two { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: clamp(24px, 4vw, 64px); margin-top: clamp(28px, 4vw, 56px); align-items: start; }
+.info { margin: 0; display: grid; gap: 22px; }
+.info dt { font-family: var(--mono); font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin-bottom: 6px; }
+.info dd { margin: 0; font-family: var(--mono); font-size: 13px; letter-spacing: .08em; text-transform: uppercase; overflow-wrap: anywhere; }
+.info dd a { text-underline-offset: 5px; }
+.info button { margin-left: 10px; border: 1px solid var(--ink); background: transparent; border-radius: 999px; padding: 4px 10px; font: inherit; letter-spacing: .1em; cursor: pointer; }
+.form { background: var(--card); border-radius: 26px; padding: clamp(20px, 3vw, 36px); box-shadow: 0 18px 50px rgba(0,0,0,.08); display: grid; gap: 22px; }
+.form label { display: grid; gap: 8px; font-family: var(--mono); font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+.form input, .form select, .form textarea { width: 100%; border: 0; border-bottom: 1px solid var(--line); background: transparent; padding: 10px 0; font: 500 19px/1.3 var(--sans); letter-spacing: -.02em; color: var(--ink); border-radius: 0; }
+.form textarea { min-height: 90px; resize: vertical; }
+.form input:focus, .form select:focus, .form textarea:focus { outline: none; border-bottom-color: var(--ink); }
+.send { height: 64px; border: 0; border-radius: 999px; background: var(--ink); color: #fff; font: 600 18px/1 var(--sans); letter-spacing: -.02em; cursor: pointer; }
+.send:hover { background: #2a2a2a; }
+#note { min-height: 1.4em; margin: 0; }
+
+footer { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding: clamp(48px, 7vw, 100px) clamp(18px, 3vw, 44px) 28px; color: var(--muted); }
+footer a { text-decoration: none; }
 
 @media (max-width: 860px) {
-  .hero, .contact { grid-template-columns: minmax(0, 1fr); }
-  .hero { padding-top: 12px; }
-  .cols, .plans { grid-template-columns: minmax(0, 1fr); }
-  .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-}
-@media (max-width: 440px) {
-  .wrap { padding: 0 16px; }
-  .steps { grid-template-columns: minmax(0, 1fr); }
-  .navlinks a:not(.btn) { display: none; }
+  .where { display: none; }
+  .bar { grid-template-columns: auto 1fr; }
+  .pills { justify-self: end; }
+  .hero h1 { bottom: 16svh; }
+  .hero .role { bottom: calc(16svh - 30px); }
+  .acct { grid-template-columns: 34px minmax(0, 1fr) 28px; }
+  .acct .tagc, .acct .cnt { display: none; }
+  .stats, .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .two { grid-template-columns: minmax(0, 1fr); }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .btn, .reel { transition: none; }
+  * { transition: none !important; }
 }
 </style>
 </head>
 <body>
 
-<div class="setup" id="setup" hidden><div class="wrap">Template mode: the name, contact details and reel links on this page are placeholders. Replace them before sending the link to a client.</div></div>
+<div class="bar">
+  <a class="logo" href="#top" aria-label="Mohamed Yasser, back to top">my.</a>
+  <div class="pills">
+    <button class="pill" type="button" id="openMenu" aria-haspopup="dialog">Menu <span class="dot"></span></button>
+    <a class="pill" href="#contact">Contact <span class="go" aria-hidden="true">&rarr;</span></a>
+  </div>
+  <span class="where mono">Cairo, Egypt</span>
+</div>
 
-<div class="band"><div class="wrap">
-  <nav class="nav" aria-label="Main">
-    <a class="brand" href="#top" id="brand">Your Name</a>
-    <div class="navlinks">
-      <a href="#edits">Work</a>
-      <a href="#results">Results</a>
-      <a href="#process">Process</a>
-      <a class="btn small" href="#contact">Get a free test reel</a>
-    </div>
-  </nav>
+<div class="menu" id="menu" role="dialog" aria-modal="true" aria-label="Menu" hidden>
+  <button class="pill x" type="button" id="closeMenu">Close <span class="dot"></span></button>
+  <a href="#top">home</a>
+  <a href="#edits">latest edits</a>
+  <a href="#accounts">accounts</a>
+  <a href="#results">results</a>
+  <a href="#contact">let's talk</a>
+</div>
 
-  <header class="hero" id="top">
+<header class="hero" id="top">
+  <img src="media/me-full.jpg" alt="Mohamed Yasser" width="960" height="1280">
+  <h1>mohamedyasser</h1>
+  <span class="role mono" id="role"></span>
+  <a class="corner l mono" href="#edits">&#9638; Work</a>
+  <a class="corner r mono" href="#say">Scroll &darr;</a>
+</header>
+
+<div class="say" id="say">
+  <video id="heroVid" src="media/a2.mp4" poster="media/a2.jpg" muted loop playsinline autoplay preload="metadata" aria-hidden="true" tabindex="-1"></video>
+  <p>i don't just edit reels: i tell <em>stories</em> that <em>stop</em> the scroll and make your brand <em>sell.</em></p>
+  <span class="tag mono">(01) &mdash; Mohamed Yasser</span>
+</div>
+
+<section class="blk" id="edits">
+  <div class="wrap head">
     <div>
-      <p class="label" id="role">Short-form shooter and editor</p>
-      <h1 class="display">Reels that get your business <span class="mark">watched</span></h1>
-      <p class="lede">I plan, shoot and edit Reels and TikToks for clinics, salons, spas, restaurants and product brands. Ideas, hooks, captions and the edit come from one person.</p>
-      <div class="actions">
-        <a class="btn" href="#contact">Get a free test reel</a>
-        <a class="btn ghost" href="#edits">Watch the reels</a>
-      </div>
-      <ul class="facts" id="facts"></ul>
+      <span class="mono muted">(02) &mdash; Press play</span>
+      <h2>latest <em>edits</em></h2>
     </div>
-
-    <div class="herovis">
-      <img class="me" src="media/me.jpg" alt="Mohamed Yasser" width="700" height="875">
-      <span class="metag">Mohamed Yasser · Cairo</span>
-      <div class="phone">
-        <video id="heroVid" src="media/a2.mp4" poster="media/a2.jpg" muted loop playsinline autoplay preload="metadata" aria-label="Reel edited for Asnany Dental Clinic"></video>
-        <div class="top"><span class="rec">LATEST EDIT</span></div>
-        <button type="button" class="snd" id="snd" aria-pressed="false">Sound on</button>
-      </div>
+    <div class="arrows">
+      <button type="button" id="vprev" aria-label="Previous videos">&larr;</button>
+      <button type="button" id="vnext" aria-label="Next videos">&rarr;</button>
     </div>
-  </header>
-</div></div>
+  </div>
+  <div class="vids" id="vids" tabindex="0" aria-label="Playable reels"></div>
+</section>
 
-<div class="marq" aria-hidden="true"><div class="marq-in" id="marq"></div></div>
+<section class="blk" id="accounts">
+  <div class="wrap head">
+    <div>
+      <span class="mono muted">(03) &mdash; Each row opens that account's videos</span>
+      <h2>work by <em>account</em></h2>
+    </div>
+  </div>
+  <div class="accts" id="accts"></div>
+</section>
 
-<section id="edits" style="border-top:0">
+<section class="blk" id="work">
   <div class="wrap">
     <div class="head">
       <div>
-        <h2 class="display">Latest edits</h2>
-        <p>Press play on any reel. Swipe or use the arrows for more.</p>
-      </div>
-      <div class="scrollbtns">
-        <button type="button" id="vprev" aria-label="Previous videos">&larr;</button>
-        <button type="button" id="vnext" aria-label="Next videos">&rarr;</button>
+        <span class="mono muted">(04) &mdash; Showreel</span>
+        <h2>by <em>industry</em></h2>
       </div>
     </div>
-    <div class="vids" id="vids" tabindex="0" aria-label="Playable reels"></div>
+    <div class="chips" id="reels"></div>
+    <p class="more mono" id="more"></p>
   </div>
 </section>
 
-<section id="accounts">
+<section class="blk" id="results">
   <div class="wrap">
     <div class="head">
       <div>
-        <h2 class="display">Work by account</h2>
-        <p>Reels I edited, grouped by the account they were made for. Each tile opens that account's videos.</p>
-      </div>
-    </div>
-    <div class="accts" id="accts"></div>
-  </div>
-</section>
-
-<section id="work">
-  <div class="wrap">
-    <div class="head">
-      <div>
-        <h2 class="display">Showreel by industry</h2>
-        <p>Each card opens that set of reels in my showreel.</p>
-      </div>
-      <div class="scrollbtns">
-        <button type="button" id="prev" aria-label="Previous reels">&larr;</button>
-        <button type="button" id="next" aria-label="Next reels">&rarr;</button>
-      </div>
-    </div>
-    <div class="reels" id="reels" tabindex="0" aria-label="Reel samples"></div>
-    <p class="more">More samples: <span id="more"></span></p>
-  </div>
-</section>
-
-<section id="results">
-  <div class="wrap">
-    <div class="head">
-      <div>
-        <h2 class="display">Results</h2>
-        <p>Figures from platform analytics for accounts I created content for.</p>
+        <span class="mono muted">(05) &mdash; From platform analytics</span>
+        <h2>the <em>numbers</em></h2>
       </div>
     </div>
     <ul class="stats" id="stats"></ul>
-    <p class="clients"><span class="label">Worked with</span><br><span id="clients"></span></p>
+    <p class="clients"><span class="mono muted">Worked with</span><br><span id="clients"></span></p>
   </div>
 </section>
 
-<section id="edit">
+<section class="blk" id="process">
   <div class="wrap">
-    <div class="head"><h2 class="display">What goes into every clip</h2></div>
-    <div class="cols">
+    <div class="head">
       <div>
-        <h3>A hook in the first 3 seconds</h3>
-        <p>I open on the strongest line in your footage, not the first one. The setup comes after the viewer has a reason to stay.</p>
-      </div>
-      <div>
-        <h3>Captions you can read on mute</h3>
-        <p>Word-by-word captions, timed to your voice, with the key word highlighted. Placed clear of the app buttons on every platform.</p>
-      </div>
-      <div>
-        <h3>Pacing, sound and b-roll</h3>
-        <p>Dead air removed, zooms and cutaways on the beat, clean audio, music and effects mixed under your voice.</p>
+        <span class="mono muted">(06) &mdash; Method</span>
+        <h2>how it <em>works</em></h2>
       </div>
     </div>
-  </div>
-</section>
-
-<section id="process">
-  <div class="wrap">
-    <div class="head"><h2 class="display">How it works</h2></div>
     <ol class="steps">
       <li><h3>Brief or footage</h3><p>Tell me about your business, or share footage you already have. In Cairo I can come and shoot on site.</p></li>
-      <li><h3>Ideas and first cuts</h3><p>I write the hooks, shoot or pick the moments, and send the first batch for review.</p></li>
+      <li><h3>Hooks and first cuts</h3><p>I write the hooks, shoot or pick the moments, and send the first batch for review.</p></li>
       <li><h3>Your notes</h3><p>Comment on any clip. One round of revisions is included on each.</p></li>
       <li><h3>Ready to post</h3><p>Final files sized for Reels, TikTok and Shorts, with a suggested caption for each.</p></li>
     </ol>
   </div>
 </section>
 
-<section id="contact">
-  <div class="wrap contact">
-    <div>
-      <h2 class="display">Get your first reel <span class="mark">free</span></h2>
-      <p style="color:var(--muted);max-width:32em;margin:20px 0 0">Send me your page or a video you already have. I will make one reel for your brand so you can judge the work before paying anything.</p>
-    </div>
-    <div class="card">
-      <div>
-        <div class="label">Email</div>
-        <div class="row"><a class="v" id="mail" href="mailto:you@example.com">you@example.com</a><button class="btn small" type="button" id="copy">Copy email</button></div>
-        <div id="copied" role="status"></div>
-      </div>
-      <div>
-        <div class="label">WhatsApp and phone</div>
-        <div class="row"><a class="v" id="wa" href="#" target="_blank" rel="noopener"></a></div>
-      </div>
-      <div>
-        <div class="label">LinkedIn</div>
-        <div class="row"><a class="v" id="li" href="#" target="_blank" rel="noopener"></a></div>
-      </div>
+<section class="blk talk" id="contact">
+  <div class="wrap">
+    <h2>Let's talk</h2>
+    <p class="lead">Have a brand, a product or an idea? Tell me about it and I will make your first reel free.</p>
+    <div class="two">
+      <dl class="info">
+        <div><dt>Email</dt><dd><a id="mail" href="#"></a><button type="button" id="copy">Copy</button></dd></div>
+        <div><dt>WhatsApp</dt><dd><a id="wa" href="#" target="_blank" rel="noopener"></a></dd></div>
+        <div><dt>LinkedIn</dt><dd><a id="li" href="#" target="_blank" rel="noopener"></a></dd></div>
+        <div><dt>Base</dt><dd>Cairo, Egypt</dd></div>
+        <div><dt>I work with</dt><dd>Clinics, salons, restaurants and product brands</dd></div>
+      </dl>
+      <form class="form" id="form">
+        <label>Name<input name="name" autocomplete="name" required></label>
+        <label>Brand<input name="brand" autocomplete="organization"></label>
+        <label>What you need
+          <select name="need">
+            <option>Reels for my business</option>
+            <option>Editing footage I already have</option>
+            <option>Shooting and editing in Cairo</option>
+            <option>Not sure yet</option>
+          </select>
+        </label>
+        <label>Your idea<textarea name="idea"></textarea></label>
+        <button class="send" type="submit">Send on WhatsApp &rarr;</button>
+        <p class="mono muted" id="note" role="status"></p>
+      </form>
     </div>
   </div>
 </section>
 
-<div class="wrap"><footer id="foot"></footer></div>
+<footer class="mono">
+  <span id="foot"></span>
+  <span>Reels &middot; Shooting &middot; Content</span>
+  <a href="#top">Back to top &uarr;</a>
+</footer>
 
 <script>
 /* ===== Everything you need to change is in CONFIG ===== */
 var CONFIG = {
-  name: "Mohamed Yasser",            // shown top left and in the footer
+  name: "Mohamed Yasser",
   role: "Content creator and reel editor · Cairo",
   email: "mohamedyasser111811@gmail.com",
   phone: "+20 114 106 5933",
   whatsapp: "201141065933",          // digits only, with country code
   linkedin: "https://www.linkedin.com/in/mohamed-yasser-97a268291/",
-  replyTime: "Within 24 hours",
-  facts: [                           // leave empty [] to hide. Use real numbers only.
-    { big: "1.1M", small: "views on my top video" },
-    { big: "2 yrs 8 mo", small: "content strategist at Jinni Services" }
-  ],
   stats: [
     { big: "1.15M", small: "TikTok video views in one 12-week period" },
     { big: "8,993", small: "TikTok profile views in the same 12 weeks" },
@@ -447,7 +318,7 @@ var CONFIG = {
     { file: "f4", account: "Florya", title: "Doctor's advice" },
     { file: "f5", account: "Florya", title: "Kids and eating" }
   ],
-  accounts: [                        // count: "" hides the number. tag is optional.
+  accounts: [                        // tag is optional
     { name: "Jinni", tag: "Home services", count: "TikTok, tips and Sahel series", id: "1qvadnKrIPGsw6O6CEAxAkgWgMSEploGH" },
     { name: "Asnany Clinic", tag: "Dental clinic", count: "3 reels", id: "16NCGC7oynDUdexPO3dj6SYGWRIcvBTMm" },
     { name: "Dr Amal", tag: "Clinic", count: "Reels and photos", id: "1fcyKmbQvjjjhkWwvYN4c8kAEWuCQI0nn" },
@@ -465,13 +336,13 @@ var CONFIG = {
     { name: "Mahmoud El Nowehy", tag: "", count: "1 reel", id: "1MIucRGO8kBO6tLtiq0xufGEoNONGQ783" },
     { name: "Jinni archive", tag: "Home services", count: "Videos, TikTok, carousels", id: "1Kvv0wgg2oIATFinf1ivud2h_YI--o9nG" }
   ],
-  reels: [                           // link: "" keeps the slot marked as empty
-    { title: "Fashion reels", niche: "Fashion", result: "", link: "https://www.canva.com/design/DAGsqpgbsCY/s8kyPdBd1wJLnqkG2pGuBw/view#3" },
-    { title: "Home cleaning reels", niche: "Services", result: "", link: "https://www.canva.com/design/DAGsqpgbsCY/s8kyPdBd1wJLnqkG2pGuBw/view#9" },
-    { title: "Restaurant reels", niche: "Food", result: "", link: "https://www.canva.com/design/DAGsqpgbsCY/s8kyPdBd1wJLnqkG2pGuBw/view#12" },
-    { title: "Product reels", niche: "Product", result: "", link: "https://www.canva.com/design/DAGsqpgbsCY/s8kyPdBd1wJLnqkG2pGuBw/view#14" },
-    { title: "Spa reels", niche: "Spa and wellness", result: "", link: "https://www.canva.com/design/DAGsqpgbsCY/s8kyPdBd1wJLnqkG2pGuBw/view#16" },
-    { title: "Voice-over reels", niche: "Voice-over", result: "", link: "https://www.canva.com/design/DAGsqpgbsCY/s8kyPdBd1wJLnqkG2pGuBw/view#17" }
+  reels: [
+    { title: "Fashion", link: "https://www.canva.com/design/DAGsqpgbsCY/s8kyPdBd1wJLnqkG2pGuBw/view#3" },
+    { title: "Home cleaning", link: "https://www.canva.com/design/DAGsqpgbsCY/s8kyPdBd1wJLnqkG2pGuBw/view#9" },
+    { title: "Restaurants", link: "https://www.canva.com/design/DAGsqpgbsCY/s8kyPdBd1wJLnqkG2pGuBw/view#12" },
+    { title: "Products", link: "https://www.canva.com/design/DAGsqpgbsCY/s8kyPdBd1wJLnqkG2pGuBw/view#14" },
+    { title: "Spa and wellness", link: "https://www.canva.com/design/DAGsqpgbsCY/s8kyPdBd1wJLnqkG2pGuBw/view#16" },
+    { title: "Voice-over", link: "https://www.canva.com/design/DAGsqpgbsCY/s8kyPdBd1wJLnqkG2pGuBw/view#17" }
   ]
 };
 
@@ -479,10 +350,6 @@ function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { "
 function $(id) { return document.getElementById(id); }
 function pad(n) { return (n < 10 ? "0" : "") + n; }
 
-// identity
-var placeholder = CONFIG.name === "Your Name" || CONFIG.email === "you@example.com" || !CONFIG.reels.some(function (r) { return r.link; });
-$("setup").hidden = !placeholder;
-$("brand").textContent = CONFIG.name;
 $("role").textContent = CONFIG.role;
 $("mail").textContent = CONFIG.email;
 $("mail").href = "mailto:" + CONFIG.email;
@@ -490,49 +357,25 @@ $("wa").textContent = CONFIG.phone;
 $("wa").href = "https://wa.me/" + CONFIG.whatsapp;
 $("li").textContent = CONFIG.linkedin.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "");
 $("li").href = CONFIG.linkedin;
-$("stats").innerHTML = CONFIG.stats.map(function (f) { return "<li><b>" + esc(f.big) + "</b>" + esc(f.small) + "</li>"; }).join("");
+$("foot").textContent = "© " + new Date().getFullYear() + " " + CONFIG.name;
+$("stats").innerHTML = CONFIG.stats.map(function (f) { return "<li><b>" + esc(f.big) + '</b><span class="mono muted">' + esc(f.small) + "</span></li>"; }).join("");
 $("clients").textContent = CONFIG.clients.join(" · ");
-$("more").innerHTML = CONFIG.more.map(function (m) { return '<a href="' + esc(m.link) + '" target="_blank" rel="noopener">' + esc(m.label) + "</a>"; }).join("");
-$("foot").textContent = CONFIG.name + " · " + CONFIG.role;
-$("facts").innerHTML = CONFIG.facts.map(function (f) { return "<li><b>" + esc(f.big) + "</b>" + esc(f.small) + "</li>"; }).join("");
+$("more").innerHTML = CONFIG.more.map(function (m) { return '<a href="' + esc(m.link) + '" target="_blank" rel="noopener">' + esc(m.label) + " &rarr;</a>"; }).join("");
+$("reels").innerHTML = CONFIG.reels.map(function (r) { return '<a class="chip" href="' + esc(r.link) + '" target="_blank" rel="noopener">' + esc(r.title) + " <span aria-hidden=\"true\">&nearr;</span></a>"; }).join("");
 
-// reels
-$("reels").innerHTML = CONFIG.reels.map(function (r, i) {
-  var n = '<span class="n">REEL ' + pad(i + 1) + "</span>";
-  if (!r.link) return '<div class="reel empty">' + n + "<div>Empty slot<br>Add a reel link</div></div>";
-  return '<a class="reel" href="' + esc(r.link) + '" target="_blank" rel="noopener">' + n + '<span class="play" aria-hidden="true"></span>' +
-    (r.niche ? '<span class="tag">' + esc(r.niche) + "</span>" : "") +
-    "<h3>" + esc(r.title || "Watch clip") + "</h3>" +
-    (r.result ? '<div class="res">' + esc(r.result) + "</div>" : "") + "</a>";
-}).join("");
-
-var scroller = $("reels");
-function move(dir) { scroller.scrollBy({ left: dir * 452, behavior: "smooth" }); }
-$("prev").addEventListener("click", function () { move(-1); });
-$("next").addEventListener("click", function () { move(1); });
-scroller.addEventListener("keydown", function (e) {
-  if (e.key === "ArrowRight") { e.preventDefault(); move(1); }
-  if (e.key === "ArrowLeft") { e.preventDefault(); move(-1); }
-});
-
-// accounts
 $("accts").innerHTML = CONFIG.accounts.map(function (a, i) {
   return '<a class="acct" href="https://drive.google.com/drive/folders/' + esc(a.id) + '" target="_blank" rel="noopener">' +
-    '<span class="top"><span>' + pad(i + 1) + "</span><span>" + esc(a.tag) + "</span></span>" +
-    "<h3>" + esc(a.name) + "</h3>" +
-    '<span class="go">' + esc(a.count) + " &rarr;</span></a>";
+    '<span class="mono muted">' + pad(i + 1) + "</span><h3>" + esc(a.name) + "</h3>" +
+    '<span class="mono muted tagc">' + esc(a.tag) + '</span><span class="mono muted cnt">' + esc(a.count) + "</span>" +
+    '<span class="arr" aria-hidden="true">&rarr;</span></a>';
 }).join("");
-var names = CONFIG.accounts.filter(function (a) { return !/archive/i.test(a.name); }).map(function (a) { return "<span>" + esc(a.name) + "</span>"; }).join("");
-names = "<span>Florya</span>" + names;
-$("marq").innerHTML = names + names;
 
-// playable reels
-$("vids").innerHTML = CONFIG.videos.map(function (v, i) {
-  return '<figure class="vcard' + (i === 0 ? " first" : "") + '"><video controls playsinline preload="none" poster="media/' + esc(v.file) + '.jpg" src="media/' + esc(v.file) + '.mp4" aria-label="' + esc(v.account + ": " + v.title) + '"></video>' +
-    '<figcaption><span class="acc">' + esc(v.account) + "</span><b>" + esc(v.title) + "</b></figcaption></figure>";
+$("vids").innerHTML = CONFIG.videos.map(function (v) {
+  return '<figure class="vcard"><video controls playsinline preload="none" poster="media/' + esc(v.file) + '.jpg" src="media/' + esc(v.file) + '.mp4" aria-label="' + esc(v.account + ": " + v.title) + '"></video>' +
+    "<figcaption><b>" + esc(v.title) + '</b><span class="mono muted">' + esc(v.account) + "</span></figcaption></figure>";
 }).join("");
 var vids = $("vids");
-function vmove(dir) { vids.scrollBy({ left: dir * 576, behavior: "smooth" }); }
+function vmove(dir) { vids.scrollBy({ left: dir * 628, behavior: "smooth" }); }
 $("vprev").addEventListener("click", function () { vmove(-1); });
 $("vnext").addEventListener("click", function () { vmove(1); });
 vids.addEventListener("keydown", function (e) {
@@ -541,29 +384,25 @@ vids.addEventListener("keydown", function (e) {
   if (e.key === "ArrowLeft") { e.preventDefault(); vmove(-1); }
 });
 
-// hero video: silent loop until the viewer asks for sound; only one video plays at a time
-var hero = $("heroVid"), snd = $("snd");
-if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-  hero.removeAttribute("autoplay"); hero.pause(); hero.controls = true; snd.hidden = true;
-}
-snd.addEventListener("click", function () {
-  hero.muted = !hero.muted;
-  snd.textContent = hero.muted ? "Sound on" : "Sound off";
-  snd.setAttribute("aria-pressed", String(!hero.muted));
-  if (!hero.muted) { var p = hero.play(); if (p && p.catch) p.catch(function () {}); }
-});
+// only one reel plays at a time; the blurred background loop stays silent
+var bg = $("heroVid");
+if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) { bg.removeAttribute("autoplay"); bg.pause(); }
 document.addEventListener("play", function (e) {
-  var all = document.querySelectorAll("video");
-  for (var i = 0; i < all.length; i++) {
-    if (all[i] === e.target) continue;
-    if (all[i] === hero && e.target !== hero) { hero.muted = true; snd.textContent = "Sound on"; snd.setAttribute("aria-pressed", "false"); continue; }
-    if (all[i] !== hero) all[i].pause();
-  }
+  var all = document.querySelectorAll(".vcard video");
+  for (var i = 0; i < all.length; i++) if (all[i] !== e.target) all[i].pause();
 }, true);
+
+// menu
+var menu = $("menu");
+function setMenu(open) { menu.hidden = !open; document.body.style.overflow = open ? "hidden" : ""; if (open) $("closeMenu").focus(); else $("openMenu").focus(); }
+$("openMenu").addEventListener("click", function () { setMenu(true); });
+$("closeMenu").addEventListener("click", function () { setMenu(false); });
+menu.addEventListener("click", function (e) { if (e.target.tagName === "A") { menu.hidden = true; document.body.style.overflow = ""; } });
+document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !menu.hidden) setMenu(false); });
 
 // copy email
 $("copy").addEventListener("click", function () {
-  var out = $("copied");
+  var out = $("note");
   try {
     navigator.clipboard.writeText(CONFIG.email).then(
       function () { out.textContent = "Email copied."; },
@@ -572,6 +411,17 @@ $("copy").addEventListener("click", function () {
   } catch (e) { out.textContent = "Copy was blocked. Select the address and copy it."; }
 });
 
+// the form opens WhatsApp with the message already written; nothing is stored anywhere
+$("form").addEventListener("submit", function (e) {
+  e.preventDefault();
+  var f = e.target;
+  var lines = ["Hi Mohamed, I saw your portfolio.", "Name: " + f.name.value.trim()];
+  if (f.brand.value.trim()) lines.push("Brand: " + f.brand.value.trim());
+  lines.push("Need: " + f.need.value);
+  if (f.idea.value.trim()) lines.push("Idea: " + f.idea.value.trim());
+  window.open("https://wa.me/" + CONFIG.whatsapp + "?text=" + encodeURIComponent(lines.join("\n")), "_blank", "noopener");
+  $("note").textContent = "WhatsApp opens with your message ready to send.";
+});
 </script>
 </body>
 </html>
