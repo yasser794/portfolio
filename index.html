@@ -135,6 +135,67 @@ section.blk { padding: clamp(64px, 9vw, 130px) 0 0; }
 footer { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding: clamp(48px, 7vw, 100px) clamp(18px, 3vw, 44px) 28px; color: var(--muted); }
 footer a { text-decoration: none; }
 
+/* ===== motion (only when scripts run; see the .js class) ===== */
+.prog { position: fixed; inset: 0 0 auto 0; height: 3px; z-index: 60; background: #fff; mix-blend-mode: difference; transform-origin: left; transform: scaleX(0); }
+.cur { position: fixed; left: 0; top: 0; z-index: 90; width: 14px; height: 14px; margin: -7px 0 0 -7px; border-radius: 50%; background: #fff; mix-blend-mode: difference; pointer-events: none; opacity: 0; transition: width .25s ease, height .25s ease, margin .25s ease, opacity .3s ease; display: grid; place-items: center; font-family: var(--mono); font-size: 0; letter-spacing: .14em; color: #000; }
+.cur.on { opacity: 1; }
+.cur.big { width: 64px; height: 64px; margin: -32px 0 0 -32px; }
+.cur.play { width: 92px; height: 92px; margin: -46px 0 0 -46px; font-size: 11px; }
+@media (hover: none), (pointer: coarse) { .cur { display: none; } }
+
+.loader { position: fixed; inset: 0; z-index: 100; background: var(--night); color: #fff; display: none; align-items: flex-end; justify-content: space-between; padding: clamp(18px, 3vw, 44px); transition: transform .9s cubic-bezier(.76, 0, .24, 1); }
+.js .loader { display: flex; }
+.loader b { font-weight: 800; font-size: 26vw; line-height: .78; letter-spacing: -.075em; font-variant-numeric: tabular-nums; }
+.loader.done { transform: translateY(-101%); }
+
+.hero img { transform: translateY(calc(var(--py, 0) * 1px)) scale(var(--sc, 1.04)); transition: transform 1.8s cubic-bezier(.16, 1, .3, 1), filter 1.2s ease; will-change: transform; }
+.js .hero img { --sc: 1.22; }
+.js.ready .hero img { --sc: 1.06; }
+.hero h1 { overflow: hidden; padding-bottom: .14em; margin-bottom: -.14em; }
+.hero h1 .ch { display: inline-block; }
+.js .hero h1 .ch { transform: translateY(115%); transition: transform 1.1s cubic-bezier(.16, 1, .3, 1); transition-delay: calc(var(--i) * 38ms + 150ms); }
+.js.ready .hero h1 .ch { transform: none; }
+.js .hero .role, .js .hero .corner, .js .bar { opacity: 0; transition: opacity .8s ease .9s; }
+.js.ready .hero .role, .js.ready .hero .corner, .js.ready .bar { opacity: 1; }
+
+.say { height: 220svh; min-height: 0; display: block; overflow: clip; }
+.say-in { position: sticky; top: 0; height: 100svh; display: grid; place-items: center; overflow: hidden; }
+.js .say .sw { opacity: .16; transition: opacity .35s ease; }
+.js .say .sw.on { opacity: 1; }
+
+.js [data-r] { opacity: 0; transform: translateY(46px); transition: opacity .9s ease, transform 1s cubic-bezier(.16, 1, .3, 1); transition-delay: var(--d, 0ms); }
+.js [data-r].in { opacity: 1; transform: none; }
+.head h2 .w, .talk h2 .w { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: .12em; margin-bottom: -.12em; }
+.head h2 .w > span, .talk h2 .w > span { display: inline-block; }
+.js h2 .w > span { transform: translateY(112%); transition: transform 1s cubic-bezier(.16, 1, .3, 1); transition-delay: calc(var(--i) * 80ms); }
+.js h2.in .w > span { transform: none; }
+.js .accts, .js .stats li, .js .steps li { position: relative; }
+.js .stats li, .js .steps li { border-top-color: transparent; }
+.js .stats li::after, .js .steps li::after { content: ""; position: absolute; left: 0; right: 0; top: -1px; height: 1px; background: var(--ink); transform: scaleX(0); transform-origin: left; transition: transform 1.1s cubic-bezier(.16, 1, .3, 1); transition-delay: var(--d, 0ms); }
+.js .stats li.in::after, .js .steps li.in::after { transform: scaleX(1); }
+.vcard video { transition: transform .5s cubic-bezier(.16, 1, .3, 1), border-radius .5s ease; }
+.vcard:hover video { transform: scale(.975); border-radius: 26px; }
+
+/* moving names */
+.mq { overflow: hidden; padding: clamp(56px, 8vw, 120px) 0 0; white-space: nowrap; }
+.mq-in { display: inline-flex; will-change: transform; }
+.mq span { font-weight: 800; font-size: clamp(64px, 13vw, 210px); line-height: .9; letter-spacing: -.07em; text-transform: lowercase; padding-right: .28em; }
+.mq span:nth-child(even) { color: transparent; -webkit-text-stroke: 1.5px var(--ink); font-family: var(--serif); font-style: italic; font-weight: 400; letter-spacing: -.03em; }
+
+.cv { display: inline-flex; align-items: center; gap: 12px; height: 52px; padding: 0 8px 0 22px; border-radius: 999px; background: var(--ink); color: #fff; text-decoration: none; font-family: var(--mono); font-size: 11px; letter-spacing: .2em; text-transform: uppercase; }
+.cv i { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: #fff; color: #111; font: normal 16px var(--sans); transition: transform .25s ease; }
+.cv:hover i { transform: translateY(3px); }
+
+@media (prefers-reduced-motion: reduce) {
+  .js .loader, .cur, .prog { display: none; }
+  .js .hero h1 .ch, .js h2 .w > span, .js [data-r] { transform: none; opacity: 1; }
+  .js .hero .role, .js .hero .corner, .js .bar, .js .say .sw { opacity: 1; }
+  .js .hero img { --sc: 1.04; }
+  .say { height: auto; }
+  .say-in { position: relative; }
+  .js .stats li::after, .js .steps li::after { transform: scaleX(1); }
+}
+
 @media (max-width: 860px) {
   .where { display: none; }
   .bar { grid-template-columns: auto 1fr; }
@@ -153,6 +214,10 @@ footer a { text-decoration: none; }
 </style>
 </head>
 <body>
+<script>document.documentElement.classList.add("js");</script>
+<div class="loader" id="loader" aria-hidden="true"><span class="mono">Mohamed Yasser<br>Reels portfolio</span><b id="count">0</b></div>
+<div class="prog" id="prog" aria-hidden="true"></div>
+<div class="cur" id="cur" aria-hidden="true"></div>
 
 <div class="bar">
   <a class="logo" href="#top" aria-label="Mohamed Yasser, back to top">my.</a>
@@ -170,21 +235,24 @@ footer a { text-decoration: none; }
   <a href="#accounts">accounts</a>
   <a href="#results">results</a>
   <a href="#contact">let's talk</a>
+  <a href="media/Mohamed-Yasser-CV.pdf" download>download cv</a>
 </div>
 
 <header class="hero" id="top">
   <img src="media/me-full.jpg" alt="Mohamed Yasser" width="960" height="1280">
   <h1>mohamedyasser</h1>
   <span class="role mono" id="role"></span>
-  <a class="corner l mono" href="#edits">&#9638; Work</a>
+  <a class="corner l mono" href="media/Mohamed-Yasser-CV.pdf" download>&darr; Download CV</a>
   <a class="corner r mono" href="#say">Scroll &darr;</a>
 </header>
 
-<div class="say" id="say">
+<div class="say" id="say"><div class="say-in">
   <video id="heroVid" src="media/a2.mp4" poster="media/a2.jpg" muted loop playsinline autoplay preload="metadata" aria-hidden="true" tabindex="-1"></video>
-  <p>i don't just edit reels: i tell <em>stories</em> that <em>stop</em> the scroll and make your brand <em>sell.</em></p>
+  <p id="sayText">i don't just edit reels: i tell <em>stories</em> that <em>stop</em> the scroll and make your brand <em>sell.</em></p>
   <span class="tag mono">(01) &mdash; Mohamed Yasser</span>
-</div>
+</div></div>
+
+<div class="mq" aria-hidden="true"><div class="mq-in" id="mq"></div></div>
 
 <section class="blk" id="edits">
   <div class="wrap head">
@@ -264,6 +332,7 @@ footer a { text-decoration: none; }
         <div><dt>LinkedIn</dt><dd><a id="li" href="#" target="_blank" rel="noopener"></a></dd></div>
         <div><dt>Base</dt><dd>Cairo, Egypt</dd></div>
         <div><dt>I work with</dt><dd>Clinics, salons, restaurants and product brands</dd></div>
+        <div><a class="cv" href="media/Mohamed-Yasser-CV.pdf" download>Download CV <i aria-hidden="true">&darr;</i></a></div>
       </dl>
       <form class="form" id="form">
         <label>Name<input name="name" autocomplete="name" required></label>
@@ -397,6 +466,135 @@ var menu = $("menu");
 function setMenu(open) { menu.hidden = !open; document.body.style.overflow = open ? "hidden" : ""; if (open) $("closeMenu").focus(); else $("openMenu").focus(); }
 $("openMenu").addEventListener("click", function () { setMenu(true); });
 $("closeMenu").addEventListener("click", function () { setMenu(false); });
+/* ===== motion ===== */
+(function () {
+  var root = document.documentElement;
+  var calm = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  // name: one span per letter
+  var h1 = document.querySelector(".hero h1"), name = h1.textContent;
+  h1.setAttribute("aria-label", name);
+  h1.innerHTML = name.split("").map(function (c, i) { return '<span class="ch" aria-hidden="true" style="--i:' + i + '">' + esc(c) + "</span>"; }).join("");
+
+  // headings: one mask per word
+  [].forEach.call(document.querySelectorAll(".head h2, .talk h2"), function (h) {
+    var i = 0;
+    function wrap(node) {
+      var out = document.createDocumentFragment();
+      node.textContent.split(/(\s+)/).forEach(function (part) {
+        if (!part) return;
+        if (/^\s+$/.test(part)) { out.appendChild(document.createTextNode(" ")); return; }
+        var w = document.createElement("span"); w.className = "w";
+        var s = document.createElement("span"); s.style.setProperty("--i", i++); s.textContent = part;
+        w.appendChild(s); out.appendChild(w);
+      });
+      return out;
+    }
+    [].slice.call(h.childNodes).forEach(function (n) {
+      if (n.nodeType === 3) h.replaceChild(wrap(n), n);
+      else { var f = wrap(n); n.textContent = ""; n.appendChild(f); }
+    });
+  });
+
+  // statement: one span per word, lit as you scroll through the panel
+  var say = $("say"), sayText = $("sayText"), words = [];
+  [].slice.call(sayText.childNodes).forEach(function (n) {
+    if (n.nodeType === 3) {
+      var f = document.createDocumentFragment();
+      n.textContent.split(/(\s+)/).forEach(function (part) {
+        if (!part) return;
+        if (/^\s+$/.test(part)) { f.appendChild(document.createTextNode(" ")); return; }
+        var s = document.createElement("span"); s.className = "sw"; s.textContent = part; f.appendChild(s); words.push(s);
+      });
+      sayText.replaceChild(f, n);
+    } else { n.classList.add("sw"); words.push(n); }
+  });
+
+  // moving names
+  var mq = $("mq");
+  var list = ["Florya"].concat(CONFIG.accounts.filter(function (a) { return !/archive/i.test(a.name); }).map(function (a) { return a.name; }));
+  var strip = list.map(function (n) { return "<span>" + esc(n) + "</span>"; }).join("");
+  mq.innerHTML = strip + strip;
+
+  // things that rise into view
+  var staggered = [".vcard", ".acct", ".chip", ".stats li", ".steps li", ".info > div"];
+  staggered.forEach(function (sel) {
+    [].forEach.call(document.querySelectorAll(sel), function (el, i) { el.setAttribute("data-r", ""); el.style.setProperty("--d", Math.min(i, 8) * 70 + "ms"); });
+  });
+  [].forEach.call(document.querySelectorAll(".head p, .head .mono, .clients, .more, .talk .lead, .form, .arrows"), function (el) { el.setAttribute("data-r", ""); });
+
+  function countUp(b) {
+    var m = /^([\d.,]+)(.*)$/.exec(b.textContent); if (!m) return;
+    var raw = m[1], end = parseFloat(raw.replace(/,/g, "")), dec = (raw.split(".")[1] || "").length, comma = raw.indexOf(",") > -1, t0 = null;
+    function step(t) {
+      if (!t0) t0 = t;
+      var k = Math.min(1, (t - t0) / 1600), v = end * (1 - Math.pow(1 - k, 3));
+      var s = v.toFixed(dec); if (comma) s = Math.round(v).toLocaleString("en-US");
+      b.textContent = s + m[2];
+      if (k < 1) requestAnimationFrame(step); else b.textContent = raw + m[2];
+    }
+    requestAnimationFrame(step);
+  }
+
+  if ("IntersectionObserver" in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        en.target.classList.add("in"); io.unobserve(en.target);
+        var b = en.target.matches(".stats li") && en.target.querySelector("b");
+        if (b && !calm) countUp(b);
+      });
+    }, { rootMargin: "0px 0px -8% 0px", threshold: 0.08 });
+    [].forEach.call(document.querySelectorAll("[data-r], .head h2, .talk h2"), function (el) { io.observe(el); });
+  } else {
+    [].forEach.call(document.querySelectorAll("[data-r], .head h2, .talk h2"), function (el) { el.classList.add("in"); });
+  }
+
+  // scroll-driven: progress bar, hero parallax and colour, statement words, names strip
+  var prog = $("prog"), heroImg = document.querySelector(".hero img"), ticking = false;
+  function onScroll() {
+    ticking = false;
+    var y = window.scrollY, vh = window.innerHeight, max = document.documentElement.scrollHeight - vh;
+    prog.style.transform = "scaleX(" + (max > 0 ? y / max : 0) + ")";
+    if (calm) return;
+    if (y < vh * 1.2) heroImg.style.setProperty("--py", (y * 0.28).toFixed(1));
+    var r = say.getBoundingClientRect(), p = Math.max(0, Math.min(1, (-r.top + vh * 0.35) / (r.height - vh * 0.75)));
+    var lit = Math.round(p * words.length * 1.15);
+    for (var i = 0; i < words.length; i++) words[i].classList.toggle("on", i < lit);
+    mq.style.transform = "translateX(" + (-(y * 0.35) % (mq.scrollWidth / 2)).toFixed(1) + "px)";
+  }
+  window.addEventListener("scroll", function () { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
+  window.addEventListener("resize", onScroll);
+  onScroll();
+
+  // cursor dot that grows on links and says PLAY over reels
+  var cur = $("cur");
+  if (!calm && window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+    var tx = 0, ty = 0, cx = 0, cy = 0;
+    document.addEventListener("mousemove", function (e) {
+      tx = e.clientX; ty = e.clientY; cur.classList.add("on");
+      var t = e.target, v = t.closest && t.closest(".vcard video"), a = t.closest && t.closest("a, button, .chip");
+      cur.classList.toggle("play", !!v); cur.textContent = v ? "PLAY" : "";
+      cur.classList.toggle("big", !v && !!a);
+    });
+    document.addEventListener("mouseleave", function () { cur.classList.remove("on"); });
+    (function follow() { cx += (tx - cx) * 0.2; cy += (ty - cy) * 0.2; cur.style.transform = "translate(" + cx.toFixed(1) + "px," + cy.toFixed(1) + "px)"; requestAnimationFrame(follow); })();
+  }
+
+  // opening counter, then the curtain lifts and the name rises
+  var loader = $("loader"), count = $("count");
+  function open() { loader.classList.add("done"); root.classList.add("ready"); }
+  if (calm) { open(); return; }
+  var n = 0, loaded = document.readyState === "complete";
+  window.addEventListener("load", function () { loaded = true; });
+  var timer = setInterval(function () {
+    n = Math.min(100, n + (loaded || n < 70 ? 4 : 0.3));
+    count.textContent = Math.floor(n);
+    if (n >= 100) { clearInterval(timer); setTimeout(open, 180); }
+  }, 28);
+  setTimeout(function () { loaded = true; }, 3500);
+})();
+
 menu.addEventListener("click", function (e) { if (e.target.tagName === "A") { menu.hidden = true; document.body.style.overflow = ""; } });
 document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !menu.hidden) setMenu(false); });
 
