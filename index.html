@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Mohamed Yasser · Reels portfolio</title>
-<meta name="description" content="Mohamed Yasser, content creator and reel editor in Cairo. Reels and TikToks for clinics, salons, restaurants and product brands.">
+<title>Mohamed Yasser · Visual Content Strategist &amp; Reel Maker</title>
+<meta name="description" content="Mohamed Yasser, visual content strategist and reel maker in Cairo. Reels and TikToks for clinics, salons, restaurants and product brands.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&family=Inter+Tight:wght@400;500;600;700;800&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -85,10 +85,13 @@ section.blk { padding: clamp(64px, 9vw, 130px) 0 0; }
 .vcard b { font-weight: 600; font-size: 17px; letter-spacing: -.02em; }
 
 /* accounts list */
-.accts { border-top: 1px solid var(--ink); }
-.acct { display: grid; grid-template-columns: 56px minmax(0, 1.4fr) minmax(0, 1fr) minmax(0, 1fr) 40px; align-items: center; gap: 12px; padding: 14px clamp(18px, 3vw, 44px); border-bottom: 1px solid var(--line); text-decoration: none; transition: background .15s ease, color .15s ease; }
-.acct h3 { margin: 0; font-weight: 700; font-size: clamp(26px, 3.6vw, 52px); line-height: 1; letter-spacing: -.05em; text-transform: lowercase; }
-.acct .arr { justify-self: end; font-size: 20px; transition: transform .2s ease; }
+.accts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 0 clamp(18px, 3vw, 44px); border-top: 1px solid var(--ink); border-left: 1px solid var(--line); }
+.acct { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "n arr" "name name" "cnt cnt"; align-content: space-between; gap: 6px 10px; min-height: 124px; padding: 12px 14px 14px; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); text-decoration: none; transition: background .15s ease, color .15s ease; }
+.acct > .mono:first-child { grid-area: n; }
+.acct h3 { grid-area: name; margin: 0; font-weight: 700; font-size: clamp(22px, 2.5vw, 36px); line-height: 1; letter-spacing: -.05em; text-transform: lowercase; overflow-wrap: anywhere; }
+.acct .tagc { display: none; }
+.acct .cnt { grid-area: cnt; font-size: 10px; letter-spacing: .1em; }
+.acct .arr { grid-area: arr; font-size: 16px; line-height: 1; transition: transform .2s ease; }
 .acct:hover, .acct:focus-visible { background: var(--ink); color: var(--paper); }
 .acct:hover .muted, .acct:focus-visible .muted { color: rgba(245,244,240,.65); }
 .acct:hover .arr { transform: translateX(6px); }
@@ -202,8 +205,10 @@ footer a { text-decoration: none; }
   .pills { justify-self: end; }
   .hero h1 { bottom: 16svh; }
   .hero .role { bottom: calc(16svh - 30px); }
-  .acct { grid-template-columns: 34px minmax(0, 1fr) 28px; }
-  .acct .tagc, .acct .cnt { display: none; }
+  .accts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .acct { min-height: 70px; padding: 9px 12px 10px; gap: 2px 10px; }
+  .hero .role { font-size: 9.5px; letter-spacing: .1em; padding: 0 14px; }
+  .acct .cnt { display: none; }
   .stats, .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .two { grid-template-columns: minmax(0, 1fr); }
 }
@@ -215,7 +220,7 @@ footer a { text-decoration: none; }
 </head>
 <body>
 <script>document.documentElement.classList.add("js");</script>
-<div class="loader" id="loader" aria-hidden="true"><span class="mono">Mohamed Yasser<br>Reels portfolio</span><b id="count">0</b></div>
+<div class="loader" id="loader" aria-hidden="true"><span class="mono">Mohamed Yasser<br>Visual Content Strategist &amp; Reel Maker</span><b id="count">0</b></div>
 <div class="prog" id="prog" aria-hidden="true"></div>
 <div class="cur" id="cur" aria-hidden="true"></div>
 
@@ -271,7 +276,7 @@ footer a { text-decoration: none; }
 <section class="blk" id="accounts">
   <div class="wrap head">
     <div>
-      <span class="mono muted">(03) &mdash; Each row opens that account's videos</span>
+      <span class="mono muted">(03) &mdash; Each tile opens that account's videos</span>
       <h2>work by <em>account</em></h2>
     </div>
   </div>
@@ -363,7 +368,7 @@ footer a { text-decoration: none; }
 /* ===== Everything you need to change is in CONFIG ===== */
 var CONFIG = {
   name: "Mohamed Yasser",
-  role: "Content creator and reel editor · Cairo",
+  role: "Visual Content Strategist & Reel Maker · Cairo",
   email: "mohamedyasser111811@gmail.com",
   phone: "+20 114 106 5933",
   whatsapp: "201141065933",          // digits only, with country code
